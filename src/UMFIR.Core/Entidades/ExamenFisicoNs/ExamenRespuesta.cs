@@ -1,7 +1,9 @@
 ﻿using Abp.Domain.Entities;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace UMFIR.Entidades.RepuestaNS
 {
+    [Table("ExamenRespuesta")]
     public class ExamenRespuesta : Entity<int>
     {
 

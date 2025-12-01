@@ -1,4 +1,5 @@
 ﻿using Abp.Application.Services.Dto;
+using System;
 
 namespace UMFIR.Entidades.CitaNs.Dto
 {
@@ -6,6 +7,7 @@ namespace UMFIR.Entidades.CitaNs.Dto
     {
         public string Keyword { get; set; }
         public bool? IsActive { get; set; }
+        public DateTime? fecha { get; set; }
     }
 }
 

@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
-using UMFIR.Entidades.ConceptoISR.Dto;
-using UMFIR.Entidades.ConceptoISR;
+﻿using AutoMapper;
 
 namespace UMFIR.Entidades.ConceptoISR.Dto
 {

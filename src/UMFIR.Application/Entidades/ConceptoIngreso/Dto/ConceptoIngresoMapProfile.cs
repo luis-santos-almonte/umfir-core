@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
-using UMFIR.Entidades.ConceptoIngreso.Dto;
-using UMFIR.Entidades.ConceptoIngreso;
+﻿using AutoMapper;
 
 namespace UMFIR.Entidades.ConceptoIngreso.Dto
 {

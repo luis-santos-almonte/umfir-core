@@ -1,17 +1,11 @@
 ﻿using AutoMapper;
-using UMFIR.Entidades.AntecedenteFamiliarNs;
-using UMFIR.Entidades.AntecedentePersonalPatologicoNs;
-using UMFIR.Entidades.AntecedentePersonalPatologicoNs.Dto;
-using UMFIR.Entidades.AntecedentHeredoFamiliarNs;
-using UMFIR.Entidades.DiagnosticoNs;
-using UMFIR.Entidades.DiagnosticoNs.Dto;
 
 namespace UMFIR.Entidades.DiagnosticoNs.Dto
 {
 
-    public class DiagnosticoProfile : Profile
+    public class CuentasPorCobrarProfile : Profile
     {
-        public DiagnosticoProfile()
+        public CuentasPorCobrarProfile()
         {
             CreateMap<Diagnostico, DiagnosticoDto>();
             CreateMap<DiagnosticoDto, Diagnostico>();

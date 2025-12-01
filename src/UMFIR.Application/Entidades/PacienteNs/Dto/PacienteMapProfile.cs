@@ -8,6 +8,9 @@ namespace UMFIR.Entidades.PacienteNs.Dto
         {
             CreateMap<Paciente, PacienteDto>();
             CreateMap<PacienteDto, Paciente>();
+            CreateMap<ExamenFisicoPaciente, ExamenFisicoPacienteDto>();
+            CreateMap<ExamenFisicoPacienteDto, ExamenFisicoPaciente>();
+
         }
     }
 }

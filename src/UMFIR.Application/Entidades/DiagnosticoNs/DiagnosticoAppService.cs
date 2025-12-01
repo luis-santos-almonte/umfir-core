@@ -25,16 +25,11 @@ using UMFIR.Authorization;
 using UMFIR.Authorization.Roles;
 using UMFIR.Authorization.Users;
 using UMFIR.Editions;
-using UMFIR.Entidades.AntecedentePersonalNoPatologicoNs;
-using UMFIR.Entidades.AntecedentePersonalNoPatologicoNs.Dto;
-using UMFIR.Entidades.AntecedentePersonalPatologicoNs;
-using UMFIR.Entidades.AntecedentePersonalPatologicoNs.Dto;
 using UMFIR.Entidades.AntecedentHeredoFamiliarNs;
 using UMFIR.Entidades.AutorizacionMedicaNs;
 using UMFIR.Entidades.DesarrolloPsicomotorNs;
 using UMFIR.Entidades.DiagnosticoNs;
 using UMFIR.Entidades.DiagnosticoNs.Dto;
-using UMFIR.Entidades.HabitosToxicoNs.Dto;
 using UMFIR.Entidades.HistorialClinicoActualNs;
 using UMFIR.Entidades.HistorialClinicoActualNs.Dto;
 using UMFIR.Entidades.ListaValoresNs;
@@ -269,81 +264,6 @@ namespace UMFIR.Entidades.HabitosToxicoNs
             return MapToEntityDto(result);
         }
 
-        public  async Task<DiagnosticoDto> CreateConAutorizacionAsync(DiagnosticoDto input)
-        {
-            CheckCreatePermission();
-            var ent = ObjectMapper.Map<Diagnostico>(input);
-            ent.IdPaciente = input.IdPaciente;
-            ent.Diagnosticos = input.Diagnosticos;
-            ent.Procedimiento = input.Procedimiento;
-            ent.PlanAseguir = input.PlanAseguir;
-            DateTime fechaActual = input.FechaInicioTerapia;
-            fechaActual = _autRepository.MoverAlProximoDiaHabil(fechaActual);
-            ent.FechaInicioTerapia = fechaActual;
-            ent.HoraTerapia = input.HoraTerapia;
-            ent.MinutoTerapia = input.MinutoTerapia;
-            ent.CantidadTerapia = input.CantidadTerapia;
-            ent.IntervaloTerapia = input.IntervaloTerapia;
-            ent.TenantId = 1;  
-            ent.UserName = _abpSession.GetUserId().ToString();
-            ent.IsActive = true;
-            ent.FechaCreacion = DateTime.Now;
-            var result = await _appRepository.InsertAsync(ent);
-            var lista = new List<Diagnostico>();
-
-            await CurrentUnitOfWork.SaveChangesAsync();
-            var maxId = _appRepository.GetAll()
-                          .Where(x => x.IdPaciente == input.IdPaciente)
-                          .Select(x => x.Id)  // Suponiendo que la propiedad para el ID sea "Id"
-                          .DefaultIfEmpty()
-                          .Max();
-            AutorizacionMedicaDto aut = new AutorizacionMedicaDto();
-            aut.IdPaciente = input.IdPaciente;
-            aut.IdDiagnostico = maxId;
-            aut.FechaCreacion = DateTime.Now;
-            aut.TenantId = ent.TenantId;
-            aut.UserName = _abpSession.GetUserId().ToString();
-            aut.IsActive = true;
-            aut.Descripcion = ent.PlanAseguir;
-            aut.IdAutorizacion = 0;  
-            aut.FechaTerapia= fechaActual;
-            aut.cantidadTerapia = ent.CantidadTerapia;
-            aut.HoraTerapia = input.HoraTerapia;
-            aut.MinutoTerapia = input.MinutoTerapia;
-            aut.Tipomotivo = "CONSULTA";
-            aut.NoAutorizacion = "0";
-            var valor = _listRepository.GetTipoMotoAsync("LPROCPACIENTE", aut.Tipomotivo);
-            int nNumber = int.TryParse(valor.Result + "", out nNumber) ? nNumber : 0;
-            aut.Monto = nNumber;
-            await _autRepository.CreateAsync(aut);
-          
-            for (int i = 0; i <= input.CantidadTerapia; i++) {
-                aut = new AutorizacionMedicaDto();
-                aut.IdPaciente = input.IdPaciente;
-                aut.IdDiagnostico = maxId;
-                  aut.FechaCreacion = DateTime.Now;
-                aut.TenantId = ent.TenantId;
-                aut.UserName = _abpSession.GetUserId().ToString();
-                aut.IsActive = true;
-                aut.Descripcion = ent.PlanAseguir;
-                aut.Tipomotivo = "TERAPIA";
-                aut.IdAutorizacion = i + 1;
-                aut.cantidadTerapia = ent.CantidadTerapia;
-                aut.HoraTerapia= input.HoraTerapia;
-                aut.MinutoTerapia = input.MinutoTerapia;
-                DateTime nuevaFecha = SumarDiasAFecha(fechaActual, input.IntervaloTerapia);
-                 aut.FechaTerapia = nuevaFecha;
-                fechaActual = _autRepository.MoverAlProximoDiaHabil(fechaActual);
-                fechaActual = nuevaFecha;
-
-                valor = _listRepository.GetTipoMotoAsync("LPROCPACIENTE", aut.Tipomotivo);
-                nNumber = int.TryParse(valor.Result + "", out nNumber) ? nNumber : 0;
-                await _autRepository.CreateAsync(aut);
-            }
-
-            
-            return MapToEntityDto(result);
-        }
         public DateTime SumarDiasAFecha(DateTime fechaOriginal, int diasASumar)
         {
             // Utiliza el método AddDays de la clase DateTime para sumar días a la fecha original

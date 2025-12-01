@@ -6,7 +6,7 @@ namespace UMFIR.Entidades.AutorizacionMedicaNs.Dto
     {
         public AutorizacionMedicaMapProfile()
         {
-            CreateMap<AutorizacionMedica, AutorizacionMedicaDto>()  ;
+            CreateMap<AutorizacionMedica, AutorizacionMedicaDto>();
             CreateMap<AutorizacionMedicaDto, AutorizacionMedica>();
         }
     }

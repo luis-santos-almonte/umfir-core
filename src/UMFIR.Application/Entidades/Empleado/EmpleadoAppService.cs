@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -12,13 +8,16 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.Empleado.Dto;
 
 namespace UMFIR.Entidades.Empleado
 {
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_Empleados)]
+    [AbpAuthorize(PermissionNames.Pages_Empleados)]
     public class EmpleadoAppService : AsyncCrudAppService<Empleados, EmpleadoDto, int, PagedEmpleadoResultRequestDto, EmpleadoDto, EmpleadoDto>, IEmpleadoAppService
     {
         private readonly IRepository<Empleados, int> _empleadoRepository;

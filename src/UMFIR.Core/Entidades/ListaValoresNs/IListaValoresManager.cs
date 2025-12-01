@@ -12,6 +12,6 @@ namespace UMFIR.Entidades.ListaValoresNs
         Task<List<ListaValores>> FlitrarListaValores(string tipo, string descripcion);
         Task<Int32> ObtenerListaValor(string tipo, string codigo);
         Task<List<ListaValores>> FlitrarLista(string tipo, string descripcion);
-        
+
     }
 }

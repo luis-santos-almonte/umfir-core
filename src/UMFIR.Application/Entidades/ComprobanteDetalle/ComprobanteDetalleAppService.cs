@@ -1,26 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
-using Abp.Collections.Extensions;
 using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
-using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.Comprobante;
-using UMFIR.Entidades.ComprobanteDetalle;
 using UMFIR.Entidades.ComprobanteDetalle.Dto;
 
-namespace UMFIR.Entidades.ComprobanteDetalle
-{
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_ComprobanteDetalles)]
+namespace UMFIR.Entidades.ComprobanteDetalle { 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_GrupoFinanzas, PermissionNames.Pages_ComprobanteDetalles)]
+
     public class ComprobanteDetalleAppService : AsyncCrudAppService<ComprobantesDetalles, ComprobanteDetalleDto, int, PagedComprobanteDetalleResultRequestDto, ComprobanteDetalleDto, ComprobanteDetalleDto>, IComprobanteDetalleAppService
     {
         private readonly IRepository<ComprobantesDetalles, int> _comprobantesDetallesRepository;
@@ -30,7 +26,7 @@ namespace UMFIR.Entidades.ComprobanteDetalle
 
         public ComprobanteDetalleAppService(
             IRepository<ComprobantesDetalles, int> comprobantesDetallesesRepository,
-            IRepository<Comprobantes,  int> comprobantes,
+            IRepository<Comprobantes, int> comprobantes,
             IAbpSession abpSession,
             LogInManager logInManager) : base(comprobantesDetallesesRepository)
         {

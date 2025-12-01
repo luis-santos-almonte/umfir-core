@@ -11,7 +11,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UMFIR.Authorization;
-using UMFIR.Entidades.DiagnosticoNs;
 using UMFIR.Entidades.ListaValoresNs.Dto;
 
 namespace UMFIR.Entidades.ListaValoresNs
@@ -19,8 +18,8 @@ namespace UMFIR.Entidades.ListaValoresNs
     [AbpAuthorize(PermissionNames.Pages_ListaValores)]
     public class ListaValoresAppService : AsyncCrudAppService<ListaValores, ListaValoresDto, int, PagedListaValoresResultRequestDto, ListaValoresDto, ListaValoresDto>, IListaValoresAppService
     {
-        
-        
+
+
         private readonly IRepository<ListaValores> _listaRepository;
         private readonly IAbpSession _abpSession;
         private readonly IListaValoresManager _listaManager;
@@ -57,18 +56,18 @@ namespace UMFIR.Entidades.ListaValoresNs
         public async Task<PagedResultDto<ListaDto>> GetTipoListaBloquesAsync(Cie10SearchDto searchDto)
         {
             // Obtener el IQueryable para realizar consultas dinámicas
-           // if (!string.IsNullOrWhiteSpace(searchDto.Query))
-           
+            // if (!string.IsNullOrWhiteSpace(searchDto.Query))
 
-                var query = await _listaManager.FlitrarLista(searchDto.TipoLista, searchDto.Query.Trim().ToLower());
-            
+
+            var query = await _listaManager.FlitrarLista(searchDto.TipoLista, searchDto.Query.Trim().ToLower());
+
             // Filtrar según el término de búsqueda si está presente
-            
+
             // Obtener el total de elementos para la paginación
-            var totalCount =   query.Count();
+            var totalCount = query.Count();
 
             // Aplicar ordenación, paginación y obtener los elementos
-            var items =   query
+            var items = query
                 .OrderBy(c => c.codigo) // Ordenar por código; ajusta según tus necesidades
                 .Skip((searchDto.PageNumber - 1) * searchDto.PageSize)
                 .Take(searchDto.PageSize)
@@ -76,7 +75,7 @@ namespace UMFIR.Entidades.ListaValoresNs
 
             // Mapear entidades a DTOs
             var dtoItems = ObjectMapper.Map<List<ListaValoresDto>>(items);
-              // Devolver el resultado paginado
+            // Devolver el resultado paginado
             return new PagedResultDto<ListaDto>(
                 totalCount,
                 (IReadOnlyList<ListaDto>)dtoItems

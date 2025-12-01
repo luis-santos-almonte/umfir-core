@@ -1,10 +1,10 @@
-﻿using System;
-using System.Transactions;
-using Microsoft.EntityFrameworkCore;
-using Abp.Dependency;
+﻿using Abp.Dependency;
 using Abp.Domain.Uow;
 using Abp.EntityFrameworkCore.Uow;
 using Abp.MultiTenancy;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Transactions;
 using UMFIR.EntityFrameworkCore.Seed.Host;
 using UMFIR.EntityFrameworkCore.Seed.Tenants;
 
@@ -36,7 +36,7 @@ namespace UMFIR.EntityFrameworkCore.Seed
             {
                 using (var uow = uowManager.Object.Begin(TransactionScopeOption.Suppress))
                 {
-                    var context = uowManager.Object.Current.GetDbContext<TDbContext>(MultiTenancySides.Host);
+                    TDbContext context = uowManager.Object.Current.GetDbContext<TDbContext>(MultiTenancySides.Host);
 
                     contextAction(context);
 

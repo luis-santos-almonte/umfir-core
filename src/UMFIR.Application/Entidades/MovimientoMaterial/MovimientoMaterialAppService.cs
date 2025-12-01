@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -11,11 +7,14 @@ using Abp.Domain.Repositories;
 using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
-using AutoMapper;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
+using UMFIR.Entidades.ContabilidadNs;
 using UMFIR.Entidades.Material;
-using UMFIR.Entidades.MovimientoMaterial;
 using UMFIR.Entidades.MovimientoMaterial.Dto;
 
 namespace UMFIR.Entidades.MovimientoMaterial
@@ -28,17 +27,20 @@ namespace UMFIR.Entidades.MovimientoMaterial
         private readonly IRepository<Materiales, int> _materialRepository;
         private readonly IAbpSession _abpSession;
         private readonly LogInManager _logInManager;
+        private readonly IContabilidadIntegracionService _contabilidadService;
 
         public MovimientoMaterialAppService(
             IRepository<MovimientosMateriales, int> movimientosMaterialesRepository,
             IRepository<Materiales, int> materialRepository,
             IAbpSession abpSession,
+            IContabilidadIntegracionService contabilidadService,
             LogInManager logInManager) : base(movimientosMaterialesRepository)
         {
             _movimientoMaterialRepository = movimientosMaterialesRepository;
             _materialRepository = materialRepository;
             _abpSession = abpSession;
             _logInManager = logInManager;
+            _contabilidadService = contabilidadService;
         }
 
         public override async Task<MovimientoMaterialDto> CreateAsync(MovimientoMaterialDto input)
@@ -95,11 +97,28 @@ namespace UMFIR.Entidades.MovimientoMaterial
                 movimiento.TenantId = _abpSession.TenantId.Value;
                 movimiento.CreatedAt = DateTime.Now;
                 movimiento.UpdatedAt = DateTime.Now;
-                
-                await _movimientoMaterialRepository.InsertAsync(movimiento);
+
+                var movimientoId = await _movimientoMaterialRepository.InsertAndGetIdAsync(movimiento);
                 await _materialRepository.UpdateAsync(material);
 
                 await CurrentUnitOfWork.SaveChangesAsync();
+
+                // Generar asiento contable para la compra de inventario
+                try
+                {
+                    await _contabilidadService.ContabilizarCompraInventarioAsync(
+                        movimientoId,
+                        material.Nombre ?? material.Codigo ?? $"Material-{idMaterial}",
+                        movimiento.Total,
+                        null,
+                        null,
+                        false);
+                }
+                catch
+                {
+                    // No se interrumpe el flujo principal
+                }
+
                 return true;
             }
             catch (Exception e)
@@ -133,10 +152,24 @@ namespace UMFIR.Entidades.MovimientoMaterial
                 movimiento.CreatedAt = DateTime.Now;
                 movimiento.UpdatedAt = DateTime.Now;
 
-                await _movimientoMaterialRepository.InsertAsync(movimiento);
+                var movimientoId = await _movimientoMaterialRepository.InsertAndGetIdAsync(movimiento);
                 await _materialRepository.UpdateAsync(material);
 
                 await CurrentUnitOfWork.SaveChangesAsync();
+
+                // Generar asiento contable para el consumo de inventario
+                try
+                {
+                    await _contabilidadService.ContabilizarConsumoInventarioAsync(
+                        movimientoId,
+                        material.Nombre ?? material.Codigo ?? $"Material-{idMaterial}",
+                        movimiento.Total);
+                }
+                catch
+                {
+                    // No se interrumpe el flujo principal
+                }
+
                 return true;
             }
             catch (Exception e)
@@ -156,19 +189,19 @@ namespace UMFIR.Entidades.MovimientoMaterial
             {
                 int id;
                 var query = (from movimiento in _movimientoMaterialRepository.GetAll()
-                        join material in _materialRepository.GetAll() on movimiento.IDMaterial equals material.Id
-                        where movimiento.TenantId == _abpSession.TenantId
-                        select new MovimientosMateriales()
-                        {
-                            Id = movimiento.Id,
-                            Fecha = movimiento.Fecha,
-                            Cantidad = movimiento.Cantidad,
-                            PrecioUnitario = movimiento.PrecioUnitario,
-                            Total = movimiento.Total,
-                            TipoMovimiento = movimiento.TipoMovimiento,
-                            IsActive = movimiento.IsActive,
-                            Material = material
-                        }).WhereIf(!input.Keyword.IsNullOrWhiteSpace(),
+                             join material in _materialRepository.GetAll() on movimiento.IDMaterial equals material.Id
+                             where movimiento.TenantId == _abpSession.TenantId
+                             select new MovimientosMateriales()
+                             {
+                                 Id = movimiento.Id,
+                                 Fecha = movimiento.Fecha,
+                                 Cantidad = movimiento.Cantidad,
+                                 PrecioUnitario = movimiento.PrecioUnitario,
+                                 Total = movimiento.Total,
+                                 TipoMovimiento = movimiento.TipoMovimiento,
+                                 IsActive = movimiento.IsActive,
+                                 Material = material
+                             }).WhereIf(!input.Keyword.IsNullOrWhiteSpace(),
                         x => (x.Material != null && x.Material.Descripcion != null &&
                               x.Material.Descripcion.ToLower().Contains(input.Keyword.ToLower())) ||
                              (x.Material != null
@@ -223,7 +256,8 @@ namespace UMFIR.Entidades.MovimientoMaterial
             if (movimientoMaterial.TipoMovimiento.Equals("Entrada"))
             {
                 material.Stock -= movimientoMaterial.Cantidad;
-            }else
+            }
+            else
             {
                 material.Stock += movimientoMaterial.Cantidad;
             }

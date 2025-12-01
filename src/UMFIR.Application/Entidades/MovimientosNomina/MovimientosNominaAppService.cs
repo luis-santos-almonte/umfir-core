@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -15,13 +10,16 @@ using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.ConceptoBeneficio;
 using UMFIR.Entidades.ConceptoDeduccion;
 using UMFIR.Entidades.ConceptoIngreso;
 using UMFIR.Entidades.ConceptoPrestamo;
 using UMFIR.Entidades.Empleado;
-using UMFIR.Entidades.Empleado.Dto;
 using UMFIR.Entidades.MovimientosNomina.Dto;
 
 namespace UMFIR.Entidades.MovimientosNomina
@@ -357,9 +355,9 @@ namespace UMFIR.Entidades.MovimientosNomina
                     .ToList();
 
                 List<ConceptoIngresos> conceptoIngresos = _conceptoIngresosRepository.GetAll().Where(x => x.IsActive && x.EsFijo)
-                    .Where(x=> currentDate >= x.Inicio && currentDate<= x.Fin)
+                    .Where(x => currentDate >= x.Inicio && currentDate <= x.Fin)
                     .WhereIf(_abpSession.TenantId != null, p => p.TenantId.Equals(_abpSession.TenantId))
-                    .ToList(); 
+                    .ToList();
 
                 List<ConceptoDeducciones> conceptoDeducciones = _conceptoDeduccionesRepository.GetAll().Where(x => x.IsActive && x.EsFijo)
                     .Where(x => currentDate >= x.Inicio && currentDate <= x.Fin)
@@ -487,7 +485,7 @@ namespace UMFIR.Entidades.MovimientosNomina
             {
                 decimal isr = 0;
                 decimal salario = salarioBruto * 12, excedente = 0;
-                
+
 
                 ConceptoISR.ConceptoISR conceptoISR = await _conceptoISRRepository.GetAll().AsNoTracking()
                     .Where(x => x.IsActive && x.FechaVencimiento > DateOnly.FromDateTime(DateTime.Now))
@@ -501,7 +499,7 @@ namespace UMFIR.Entidades.MovimientosNomina
 
                 excedente = salario - conceptoISR.MontoMinimo;
 
-                if(excedente > 0)
+                if (excedente > 0)
                 {
                     isr = (excedente * conceptoISR.Porcentaje) / 100;
                     isr += conceptoISR.MontoFijo;
@@ -522,7 +520,7 @@ namespace UMFIR.Entidades.MovimientosNomina
         {
             try
             {
-                List<Empleados> empleados = _empleadosRepository.GetAll().Where(x=>x.IsActive.Equals(true))
+                List<Empleados> empleados = _empleadosRepository.GetAll().Where(x => x.IsActive.Equals(true))
                     .WhereIf(_abpSession.TenantId != null, p => p.TenantId.Equals(_abpSession.TenantId))
                     .ToList();
 
@@ -930,7 +928,7 @@ namespace UMFIR.Entidades.MovimientosNomina
                                  ConceptoISR = conceptoISR
                              }).ToList();
 
-                List <MovimientosNomina> lista = query
+                List<MovimientosNomina> lista = query
                     //.Skip(input.SkipCount)
                     //.Take(input.MaxResultCount)
                     .OrderBy(x => x.Id)

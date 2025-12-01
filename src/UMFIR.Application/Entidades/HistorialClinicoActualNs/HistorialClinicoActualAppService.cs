@@ -17,8 +17,9 @@ using UMFIR.Authorization;
 using UMFIR.Entidades.HistorialClinicoActualNs.Dto;
 
 namespace UMFIR.Entidades.HistorialClinicoActualNs
-{
-    [AbpAuthorize(PermissionNames.Pages_HistorialClinicoActual)]
+{ 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_GrupoPacientes, PermissionNames.Pages_Diagnostico)]
+
     public class HistorialClinicoActualAppService : AsyncCrudAppService<HistorialClinicoActual, HistorialClinicoActualDto, int, PagedHistorialClinicoActualResultRequestDto, HistorialClinicoActualDto, HistorialClinicoActualDto>, IHistorialClinicoActualAppService
 
     {

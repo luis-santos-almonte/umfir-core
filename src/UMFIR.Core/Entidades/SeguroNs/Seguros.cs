@@ -10,6 +10,16 @@ namespace UMFIR.Entidades.SeguroNs
         public string RNC { get; set; }
 
         public string Descripcion { get; set; }
+
+        /// <summary>
+        /// Alias para Descripcion (compatibilidad)
+        /// </summary>
+        [NotMapped]
+        public string Nombre
+        {
+            get => Descripcion;
+            set => Descripcion = value;
+        }
         public string Contacto { get; set; }
 
         public string Telefono { get; set; }
@@ -23,6 +33,8 @@ namespace UMFIR.Entidades.SeguroNs
 
         public DateTime Fecha { get; set; }
         public string UserName { get; set; }
+        public int PagoDiferencia { get; set; }
+        public bool esRiesgoLaboral { get; set; }
 
     }
 }

@@ -1,8 +1,7 @@
-﻿using System;
-using Abp.Application.Services.Dto;
+﻿using Abp.Application.Services.Dto;
 using Abp.AutoMapper;
+using System;
 using UMFIR.Entidades.Empleado;
-using UMFIR.Entidades.ResumenesNomina;
 
 namespace UMFIR.Entidades.ResumenesNomina.Dto
 {

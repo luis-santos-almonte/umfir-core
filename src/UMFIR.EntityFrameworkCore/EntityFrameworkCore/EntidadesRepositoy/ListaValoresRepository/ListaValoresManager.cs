@@ -1,10 +1,12 @@
 ﻿using Abp.Domain.Repositories;
 using Abp.Domain.Services;
+using Abp.EntityFrameworkCore.Uow;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UMFIR.Entidades.ListaValoresNs;
+using UMFIR.EntityFrameworkCore;
 
 namespace UMFIR.Entidades.ListaValoresRepository
 {
@@ -76,29 +78,31 @@ namespace UMFIR.Entidades.ListaValoresRepository
 
             return Task.FromResult(result);
         }
-        public Task<List<ListaValores>> FlitrarListaValores(string tipo, string descripcion)
+        public Task<List<ListaValores>> FlitrarListaValores(string tipo, string _descripcion)
         {
             var result = new List<ListaValores>();
-            if ((tipo != null && tipo != "") && (descripcion != null && descripcion != ""))
+            if ((tipo != null && tipo != "") && (_descripcion != null && _descripcion != ""))
             {
+
                 result = _listaValoresRepository.GetAll()
-                                              .Where(x => x.Tipolista.ToUpper() == tipo.ToUpper() &&
-                                                 x.Descripcion.ToUpper().Contains(descripcion.ToUpper())                                                 )
-                                              .OrderBy(x => x.Id)
-                                              .ToList();
+                               .Where(x => x.Tipolista.ToUpper() == tipo.ToUpper() &&
+                                     x.Descripcion.ToUpper().Contains(_descripcion.ToUpper()))
+                               .OrderBy(x => x.Id)
+                               .ToList();
+
+
             }
 
             return Task.FromResult(result);
         }
-        public Task<List<ListaValores>> FlitrarLista(string tipo, string descripcion  )
+        public Task<List<ListaValores>> FlitrarLista(string tipo, string descripcion)
         {
             var result = new List<ListaValores>();
             if ((tipo != null && tipo != "") && (descripcion != null && descripcion != ""))
             {
                 result = _listaValoresRepository.GetAll()
                                               .Where(x => x.Tipolista.ToUpper() == tipo.ToUpper() &&
-                                                 x.Descripcion.ToUpper().Contains(descripcion.ToUpper() )||
-                                                 x.codigo.ToUpper().Contains(descripcion.ToUpper())
+                                                 x.Descripcion.ToUpper().Contains(descripcion.ToUpper())
                                                  )
                                               .OrderBy(x => x.Id)
                                               .ToList();
@@ -111,14 +115,27 @@ namespace UMFIR.Entidades.ListaValoresRepository
             Int32 result = 0;
             if ((tipo != null && tipo != "") && (codigo != null && codigo != ""))
             {
-                result = _listaValoresRepository.GetAll()
-                                              .Where(x => x.Tipolista.ToUpper() == tipo.ToUpper() &&
-                                                 x.codigo.ToUpper() == codigo.ToUpper()
-                                                 )
-                                              .OrderBy(x => x.Id).FirstOrDefault().valor;
+                try
+                {
+                    var result1 = _listaValoresRepository.GetAll()
+                                                                  .Where(x => x.Tipolista.ToUpper() == tipo.ToUpper() &&
+                                                                     x.codigo.ToUpper() == codigo.ToUpper()
+                                                                     )
+                                                                  .Select(x => new { valor = x.valor }).ToList();
+                    result = result1[0].valor;
+                }
+                catch (Exception ex)
+                {
+
+                    result = 0;
+                }
+
             }
 
             return Task.FromResult(result);
         }
+         
+        // Método para ejecutar la función
+
     }
 }

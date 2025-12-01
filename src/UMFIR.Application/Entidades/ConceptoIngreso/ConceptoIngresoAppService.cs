@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Sockets;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -13,13 +8,16 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.ConceptoIngreso.Dto;
 
 namespace UMFIR.Entidades.ConceptoIngreso
 {
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_Ingresos)]
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_GrupoFinanzas, PermissionNames.Pages_Ingresos)]
     public class ConceptoIngresoAppService : AsyncCrudAppService<ConceptoIngresos, ConceptoIngresoDto, int, PagedConceptoIngresoResultRequestDto, ConceptoIngresoDto, ConceptoIngresoDto>, IConceptoIngresoAppService
     {
         private readonly IRepository<ConceptoIngresos, int> _conceptoIngresoRepository;

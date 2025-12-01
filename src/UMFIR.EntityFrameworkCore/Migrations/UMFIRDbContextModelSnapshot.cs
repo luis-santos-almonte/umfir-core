@@ -1634,124 +1634,119 @@ namespace UMFIR.Migrations
                     b.ToTable("ActivosFijos");
                 });
 
-            modelBuilder.Entity("UMFIR.Entidades.AntecedentHeredoFamiliarNs.AntecedenteFamiliar", b =>
+            modelBuilder.Entity("UMFIR.Entidades.AuditoriaLogNs.EventoAuditoria", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("AccesoAutorizado")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("AccionEjecutada")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CategoriaEvento")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("ContieneInformacionSensible")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("CorrelacionId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DescripcionEvento")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DireccionIP")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EntidadAfectada")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("EntidadId")
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    b.Property<bool>("EsEventoCritico")
+                        .HasColumnType("boolean");
 
-                    b.Property<DateTime>("FechaCreacion")
+                    b.Property<bool>("EsInmutable")
+                        .HasColumnType("boolean");
+
+                    b.Property<long?>("EventoPadreId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("FechaEvento")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Hermanos")
+                    b.Property<string>("FirmaDigital")
                         .HasColumnType("text");
 
-                    b.Property<string>("Hijos")
+                    b.Property<string>("HashIntegridad")
                         .HasColumnType("text");
-
-                    b.Property<int>("IdPaciente")
-                        .HasColumnType("integer");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Madre")
+                    b.Property<string>("JustificacionAcceso")
                         .HasColumnType("text");
 
-                    b.Property<string>("Padre")
+                    b.Property<string>("MetadatosAdicionales")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ModuloSistema")
+                        .HasColumnType("text");
+
+                    b.Property<string>("MotivoAcceso")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NivelSeveridad")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NombreUsuario")
+                        .HasColumnType("text");
+
+                    b.Property<string>("OrigenEvento")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PacienteAfectado")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("RequiereInvestigacion")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("RolUsuario")
+                        .HasColumnType("text");
+
+                    b.Property<string>("SesionId")
                         .HasColumnType("text");
 
                     b.Property<int>("TenantId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("UserName")
+                    b.Property<string>("TipoEvento")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserAgent")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UsuarioId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ValoresAnteriores")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ValoresNuevos")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VersionAplicacion")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.ToTable("AntecedenteFamiliar");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.AntecedentePersonalNoPatologicoNs.AntecendetePersonalNoPatologico", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Alergias")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Cirugia")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("FechaCreacion")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("IdPaciente")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<int>("TenantId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Transfuciones")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Trauma")
-                        .HasColumnType("text");
-
-                    b.Property<string>("UserName")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("AntecendetePersonalNoPatologico");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.AntecedentePersonalPatologicoNs.AntecendetePersonalPatologico", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Adolecencia")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Adultez")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("Fecha")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime>("FechaCreacion")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("IdPaciente")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Ninez")
-                        .HasColumnType("text");
-
-                    b.Property<int>("TenantId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("UserName")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("AntecendetePersonalPatologico");
+                    b.ToTable("EventoAuditoria");
                 });
 
             modelBuilder.Entity("UMFIR.Entidades.AutorizacionMedicaNs.AutorizacionMedica", b =>
@@ -1763,6 +1758,9 @@ namespace UMFIR.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Descripcion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Estado")
                         .HasColumnType("text");
 
                     b.Property<DateTime>("FechaCreacion")
@@ -1783,14 +1781,26 @@ namespace UMFIR.Migrations
                     b.Property<int>("IdPaciente")
                         .HasColumnType("integer");
 
+                    b.Property<int>("IdSeguro")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IndSel")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
+
+                    b.Property<int?>("Lote")
+                        .HasColumnType("integer");
 
                     b.Property<int>("MinutoTerapia")
                         .HasColumnType("integer");
 
                     b.Property<int>("Monto")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Ncf")
+                        .HasColumnType("text");
 
                     b.Property<string>("NoAutorizacion")
                         .HasColumnType("text");
@@ -1804,12 +1814,218 @@ namespace UMFIR.Migrations
                     b.Property<string>("UserName")
                         .HasColumnType("text");
 
+                    b.Property<bool>("autorizadoPorSRL")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("cantidadTerapia")
                         .HasColumnType("integer");
+
+                    b.Property<string>("descripcionEvento")
+                        .HasColumnType("text");
+
+                    b.Property<string>("empleadorNombre")
+                        .HasColumnType("text");
+
+                    b.Property<string>("empleadorRNC")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("esEventoLaboral")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("fechaEvento")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("idSeguroCobertura")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("numeroEventoLaboral")
+                        .HasColumnType("text");
+
+                    b.Property<string>("tipoEvento")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
                     b.ToTable("AutorizacionMedica");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.CalidadAseguramientoNs.IndicadorCalidad", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AreaAplicacion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CategoriaIndicador")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodigoIndicador")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Descripcion")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("EstaActivo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("EstandarReferencia")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaDiscontinuacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaImplementacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Formula")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FrecuenciaMedicion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FuenteDatos")
+                        .HasColumnType("text");
+
+                    b.Property<decimal?>("MetaObjetivo")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("MetodologiaCalculo")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ModificadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NombreIndicador")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ResponsableIndicador")
+                        .HasColumnType("text");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TipoMedicion")
+                        .HasColumnType("text");
+
+                    b.Property<decimal?>("UmbralAceptable")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal?>("UmbralCritico")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("UnidadMedida")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("IndicadorCalidad");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.CalidadAseguramientoNs.MedicionCalidad", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccionesRequeridas")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AnalisisTendencia")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("DatoValidado")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("DepartamentoResponsable")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EstatusResultado")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaAccion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaMedicion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaValidacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FuenteDatosUtilizada")
+                        .HasColumnType("text");
+
+                    b.Property<int>("IndicadorCalidadId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("MetodologiaAplicada")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ModificadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ObservacionesMedicion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PeriodoMedicion")
+                        .HasColumnType("text");
+
+                    b.Property<decimal?>("PorcentajeVariacion")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("ResponsableAccion")
+                        .HasColumnType("text");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UnidadResultado")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ValidadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("ValorCalculado")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("ValorDenominador")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("ValorNumerador")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("VariacionAnterior")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MedicionCalidad");
                 });
 
             modelBuilder.Entity("UMFIR.Entidades.CitaNs.Cita", b =>
@@ -1820,70 +2036,109 @@ namespace UMFIR.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("AutorizacionMed")
-                        .HasColumnType("text");
-
-                    b.Property<int>("CantTerapia")
-                        .HasColumnType("integer");
+                    b.Property<bool?>("AutorizadoPorSRL")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Correo")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DescripcionEventoLaboral")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Direccion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EmpleadorNombre")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EmpleadorRNC")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("EsRiesgoLaboral")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Estado")
                         .HasColumnType("text");
 
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("FechaCierre")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime>("FechaCreacion")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("IdPaciente")
+                    b.Property<DateTime?>("FechaEventoLaboral")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Hora")
                         .HasColumnType("integer");
 
-                    b.Property<int>("IdSeguro")
+                    b.Property<int?>("IdSeguroRiesgoLaboral")
                         .HasColumnType("integer");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("MontoEfectivo")
+                    b.Property<int>("Minuto")
                         .HasColumnType("integer");
 
-                    b.Property<int>("MontoSeguro")
+                    b.Property<int?>("MontoSeguro")
                         .HasColumnType("integer");
-
-                    b.Property<int>("MontoTotal")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("MotivoCita")
-                        .HasColumnType("text");
 
                     b.Property<string>("NombreApellido")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
-                    b.Property<string>("Nss")
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
+                    b.Property<string>("NumAutorizacion")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("NumDiagTerapia")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("NumMovContab")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("NumeroEventoLaboral")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ObservCita")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ObservTerapia")
+                        .HasColumnType("text");
 
                     b.Property<string>("Telefono")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("TenantId")
                         .HasColumnType("integer");
 
                     b.Property<string>("TipoCita")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("UserName")
                         .HasColumnType("text");
 
-                    b.Property<string>("dias")
+                    b.Property<string>("UserTerapista")
                         .HasColumnType("text");
 
-                    b.Property<int>("noreferencia")
+                    b.Property<int?>("idPaciente")
                         .HasColumnType("integer");
+
+                    b.Property<int?>("idSeguro")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("identificacion")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("monto")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("nss")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -2053,6 +2308,18 @@ namespace UMFIR.Migrations
                     b.Property<bool>("AplicaAlSalario")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("AplicaTopeTSS")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("CategoriaDeduccion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodigoDGII")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodigoTSS")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -2060,6 +2327,18 @@ namespace UMFIR.Migrations
                         .HasColumnType("text");
 
                     b.Property<bool>("DespuesImpuestos")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EsAporteAFP")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EsAporteINFOTEP")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EsAporteSFS")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EsAporteSRL")
                         .HasColumnType("boolean");
 
                     b.Property<bool>("EsFijo")
@@ -2080,11 +2359,26 @@ namespace UMFIR.Migrations
                     b.Property<decimal>("Monto")
                         .HasColumnType("numeric");
 
+                    b.Property<int>("OrdenPrioridad")
+                        .HasColumnType("integer");
+
                     b.Property<decimal>("Porcentaje")
                         .HasColumnType("numeric");
 
+                    b.Property<decimal?>("PorcentajeMaximoDescuento")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal?>("PorcentajeRiesgoSRL")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("RequiereAutorizacion")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("TenantId")
                         .HasColumnType("integer");
+
+                    b.Property<string>("TipoTSS")
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -2270,7 +2564,7 @@ namespace UMFIR.Migrations
                     b.ToTable("ConceptoPrestamos");
                 });
 
-            modelBuilder.Entity("UMFIR.Entidades.DesarrolloPsicomotorNs.DesarrolloPsicomotor", b =>
+            modelBuilder.Entity("UMFIR.Entidades.CuentasPorCobrarNs.PagoSeguro", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -2278,57 +2572,84 @@ namespace UMFIR.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("DesarrBipedestacion")
-                        .HasColumnType("text");
+                    b.Property<string>("ArchivoOrigen")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
 
-                    b.Property<string>("DesarrBisilabo")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DesarrControlCefalico")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DesarrControlTronco")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DesarrCuatroPuntos")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DesarrDeambulacionIndependiente")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DesarrDeambulacionasistida")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DesarrGateo")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DesarrRolos")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DesarrSedestacion")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DesarrSonrisaSocial")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("FechaCreacion")
+                    b.Property<DateTime>("CreationTime")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("IdPaciente")
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaPago")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("IdAutorizacion")
                         .HasColumnType("integer");
 
-                    b.Property<bool>("IsActive")
+                    b.Property<int>("IdSeguro")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("TenantId")
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<decimal>("MontoPagado")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("NoAutorizacion")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Observaciones")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ReferenciaPago")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int?>("TenantId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("UserName")
+                    b.Property<string>("UsuarioRegistro")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PagoSeguro");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.DiagnosticoNs.CIE10", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Codigo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Descripcion")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.ToTable("DesarrolloPsicomotor");
+                    b.ToTable("CIE10");
                 });
 
             modelBuilder.Entity("UMFIR.Entidades.DiagnosticoNs.Diagnostico", b =>
@@ -2351,11 +2672,29 @@ namespace UMFIR.Migrations
                     b.Property<DateTime>("FechaInicioTerapia")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("HistEnf_Act_Texto")
+                        .HasColumnType("text");
+
                     b.Property<int>("HoraTerapia")
                         .HasColumnType("integer");
 
                     b.Property<int>("IdPaciente")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("IndMovDificultaMarcha")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IndMovDolor")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IndMovEdema")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IndMovFaltaMovilidad")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IndMovTrastornoDesarrollo")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("IntervaloTerapia")
                         .HasColumnType("integer");
@@ -2375,7 +2714,13 @@ namespace UMFIR.Migrations
                     b.Property<int>("TenantId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("TerapiaOcupacional")
+                        .HasColumnType("text");
+
                     b.Property<string>("UserName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserTerapista")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -2408,6 +2753,88 @@ namespace UMFIR.Migrations
                     b.ToTable("Dir_ListaValores");
                 });
 
+            modelBuilder.Entity("UMFIR.Entidades.ElegibilidadBeneficios.ElegibilidadBeneficios", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EstadoElegibilidad")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaFinCobertura")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaInicioCobertura")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaUltimaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaVerificacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("GrupoBeneficiario")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LimitacionesEspeciales")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("MontoCobertura")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MontoCopagoConsulta")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MontoCopagoMedicamentos")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MontoDeducible")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("NumeroPoliza")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ObservacionesElegibilidad")
+                        .HasColumnType("text");
+
+                    b.Property<int>("PacienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PlanCobertura")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProveedorPreferido")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("RequierePreautorizacion")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("SeguroId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ServiciosCubiertos")
+                        .HasColumnType("text");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TipoAfiliacion")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ElegibilidadBeneficios");
+                });
+
             modelBuilder.Entity("UMFIR.Entidades.Empleado.Empleados", b =>
                 {
                     b.Property<int>("Id")
@@ -2419,17 +2846,35 @@ namespace UMFIR.Migrations
                     b.Property<string>("Apellidos")
                         .HasColumnType("text");
 
+                    b.Property<string>("Cargo")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("DNI")
                         .HasColumnType("text");
 
+                    b.Property<string>("Departamento")
+                        .HasColumnType("text");
+
                     b.Property<string>("Direccion")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("EsExentoISR")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("EstadoCivil")
                         .HasColumnType("text");
 
                     b.Property<DateOnly>("FechaContratacion")
                         .HasColumnType("date");
+
+                    b.Property<DateTime?>("FechaFinContrato")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaNacimiento")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<long>("IDUsuario")
                         .HasColumnType("bigint");
@@ -2440,11 +2885,26 @@ namespace UMFIR.Migrations
                     b.Property<string>("Nombres")
                         .HasColumnType("text");
 
+                    b.Property<string>("NumeroCuentaBanco")
+                        .HasColumnType("text");
+
+                    b.Property<int>("NumeroHijos")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("NumeroSeguroSocial")
+                        .HasColumnType("text");
+
                     b.Property<int>("RegularidadPago")
                         .HasColumnType("integer");
 
                     b.Property<decimal>("Salario")
                         .HasColumnType("numeric");
+
+                    b.Property<decimal?>("SalarioMinimoAplicable")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Sector")
+                        .HasColumnType("text");
 
                     b.Property<string>("Telefono")
                         .HasColumnType("text");
@@ -2452,12 +2912,49 @@ namespace UMFIR.Migrations
                     b.Property<int>("TenantId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("TipoContrato")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
                     b.ToTable("Empleados");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.EvalucacionCategoriaNs.EvaluacionCategoria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("cuadrante")
+                        .HasColumnType("text");
+
+                    b.Property<string>("nombreaplicacion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("nombrecategoria")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("promedioevaluacion")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("rangonumerico")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("rangotexto")
+                        .HasColumnType("text");
+
+                    b.Property<string>("subCuadrante")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EvaluacionCategoria");
                 });
 
             modelBuilder.Entity("UMFIR.Entidades.ExamenFisicoNs.ExamenFisico", b =>
@@ -2468,18 +2965,236 @@ namespace UMFIR.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("IdPaciente")
-                        .HasColumnType("integer");
+                    b.Property<string>("Caracteristica")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
-                    b.Property<int>("IdPregunta")
+                    b.Property<string>("Comentarios")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Especialidad")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Orden")
                         .HasColumnType("integer");
 
                     b.Property<string>("Pregunta")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Respuesta1")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Respuesta2")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Respuesta3")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Respuesta4")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Respuesta5")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("TipoPersona")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ordengrupo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("respuestaseleccionada")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
                     b.ToTable("ExamenFisico");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.ExamenFisicoNs.RespuestaExamenFisico", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comentarios")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<int>("ExamenFisicoId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PacienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Pregunta")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("RespuestaSeleccionada")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExamenFisicoId");
+
+                    b.ToTable("RespuestaExamenFisico");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.GestionDocumentalNs.DocumentoMedico", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AutorizadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Categoria")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ChecksumDocumento")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("CitaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("CodigoBarras")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodigoDocumento")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ContadorAccesos")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Descripcion")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("DocumentoPadreId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("EsArchivado")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EsFirmadoDigitalmente")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("EstadoDocumento")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Etiquetas")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ExtensionArchivo")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaArchivado")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaAutorizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaDocumento")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaRetencion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaUltimoAcceso")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FirmaDigital")
+                        .HasColumnType("text");
+
+                    b.Property<string>("IndiceTexto")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("MedicoResponsable")
+                        .HasColumnType("text");
+
+                    b.Property<string>("MetadatosAdicionales")
+                        .HasColumnType("text");
+
+                    b.Property<string>("MimeType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ModificadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NivelConfidencialidad")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NombreArchivo")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("PacienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PoliticaRetencion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("QRCode")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("ReclamoSeguroId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("RequiereAutorizacion")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("RutaArchivo")
+                        .HasColumnType("text");
+
+                    b.Property<long>("TamanoArchivo")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TipoDocumento")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Titulo")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UbicacionFisica")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DocumentoMedico");
                 });
 
             modelBuilder.Entity("UMFIR.Entidades.GrupoActivo.GruposActivos", b =>
@@ -2514,43 +3229,6 @@ namespace UMFIR.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("GruposActivos");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.HabitosToxicoNs.HabitosToxico", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("Cantidad")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("FechaCreacion")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("HabitoToxico")
-                        .HasColumnType("text");
-
-                    b.Property<int>("IdPaciente")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<int>("TenantId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("TipoHabitoTexico")
-                        .HasColumnType("text");
-
-                    b.Property<string>("UserName")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("HabitosToxico");
                 });
 
             modelBuilder.Entity("UMFIR.Entidades.HistorialClinicoActualNs.HistorialClinicoActual", b =>
@@ -2896,6 +3574,216 @@ namespace UMFIR.Migrations
                     b.ToTable("MovimientosNomina");
                 });
 
+            modelBuilder.Entity("UMFIR.Entidades.PacienteNs.AppDocument", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Identifier")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("MimeType")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("ModuleName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("OriginalFileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<int?>("RelatedEntityId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RelatedEntityType")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Tags")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int?>("TenantId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UploadDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AppDocuments");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.PacienteNs.Dto.HistoriaClinicaPaciente", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("IdPaciente")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Notas")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Usuario")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HistoriaClinicaPaciente");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.PacienteNs.Dto.Recetario", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("IdPaciente")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Notas")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Usuario")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Recetario");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.PacienteNs.ExamenFisicoPaciente", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Caracteristica")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Comentarios")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Especialidad")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int?>("IdPaciente")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Orden")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Pregunta")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Respuesta1")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Respuesta2")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Respuesta3")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Respuesta4")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Respuesta5")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("TipoPersona")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ordengrupo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("respuestaseleccionada")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ExamenFisicoPaciente");
+                });
+
             modelBuilder.Entity("UMFIR.Entidades.PacienteNs.Paciente", b =>
                 {
                     b.Property<int>("Id")
@@ -2904,10 +3792,37 @@ namespace UMFIR.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Ciudad")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodigoPostal")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ContactoEmergenciaNombre")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ContactoEmergenciaRelacion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ContactoEmergenciaTelefono")
+                        .HasColumnType("text");
+
                     b.Property<string>("Correo")
                         .HasColumnType("text");
 
+                    b.Property<string>("CorreoAlternativo")
+                        .HasColumnType("text");
+
                     b.Property<string>("Direccion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EmpleadorActual")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EstadoCivil")
                         .HasColumnType("text");
 
                     b.Property<DateTime>("FecNac")
@@ -2916,14 +3831,26 @@ namespace UMFIR.Migrations
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("FechaUltimaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int>("IdSeguro")
                         .HasColumnType("integer");
 
                     b.Property<string>("Identificacion")
                         .HasColumnType("text");
 
+                    b.Property<string>("IdiomaPreferido")
+                        .HasColumnType("text");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
+
+                    b.Property<string>("LugarNacimiento")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Nacionalidad")
+                        .HasColumnType("text");
 
                     b.Property<string>("NombresCompleto")
                         .HasColumnType("text");
@@ -2931,14 +3858,44 @@ namespace UMFIR.Migrations
                     b.Property<string>("Nss")
                         .HasColumnType("text");
 
+                    b.Property<string>("ObservacionesEspeciales")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Ocupacion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Pais")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PreferenciasComunicacion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Provincia")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("RequiereAsistenciaEspecial")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("RequiereTraductor")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Sexo")
                         .HasColumnType("text");
 
                     b.Property<string>("Telefono")
                         .HasColumnType("text");
 
+                    b.Property<string>("TelefonoAlternativo")
+                        .HasColumnType("text");
+
                     b.Property<int>("TenantId")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("TieneDiscapacidad")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("TipoDiscapacidad")
+                        .HasColumnType("text");
 
                     b.Property<string>("TipoIdentificacion")
                         .HasColumnType("text");
@@ -2952,12 +3909,15 @@ namespace UMFIR.Migrations
                     b.Property<string>("numeroAfiliado")
                         .HasColumnType("text");
 
+                    b.Property<string>("numeroInternoHabilitado")
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
                     b.ToTable("Paciente");
                 });
 
-            modelBuilder.Entity("UMFIR.Entidades.PreguntasNs.Pregunta", b =>
+            modelBuilder.Entity("UMFIR.Entidades.PreautorizacionNs.Preautorizacion", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -2965,24 +3925,323 @@ namespace UMFIR.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("CantidadSesionesAprobadas")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CitaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("CodigoServicio")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CondicionesAprobacion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ContactoSeguro")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DescripcionServicio")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DiagnosticoPrincipal")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DiagnosticosSecundarios")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DocumentosAdjuntos")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EstadoPreautorizacion")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaAprobacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaProximaRevalidacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaSolicitud")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaVencimiento")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("Orden")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("PreguntaTexto")
-                        .IsRequired()
+                    b.Property<string>("JustificacionMedica")
                         .HasColumnType("text");
 
-                    b.Property<int>("TemaId")
+                    b.Property<string>("MedicoSolicitante")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ModificadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("MontoAprobado")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MontoSolicitado")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("NumeroPreautorizacion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroReferenciaSeguro")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ObservacionesSeguro")
+                        .HasColumnType("text");
+
+                    b.Property<int>("PacienteId")
                         .HasColumnType("integer");
+
+                    b.Property<string>("ProveedorAutorizado")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("RequiereRevalidacion")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("SeguroId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TipoServicio")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TemaId");
+                    b.ToTable("Preautorizacion");
+                });
 
-                    b.ToTable("Pregunta");
+            modelBuilder.Entity("UMFIR.Entidades.ReclamosFacturacionNs.CuentaPorCobrarSeguro", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccionCobranza")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AgenciaCobranza")
+                        .HasColumnType("text");
+
+                    b.Property<decimal?>("ComisionCobranza")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("ContactoCobranza")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<int>("DiasVencimiento")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("EnProcesoLegal")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("EstadoCuenta")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaFactura")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaVencimiento")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ModificadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("MontoAdeudado")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MontoOriginal")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MontoPagado")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("NumeroFactura")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ObservacionesCobranza")
+                        .HasColumnType("text");
+
+                    b.Property<int>("PacienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RangoAntiguedad")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ReclamoSeguroId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("RequiereAtencionEspecial")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("SeguroId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TipoPagador")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UltimaGestionCobranza")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CuentaPorCobrarSeguro");
+                });
+
+            modelBuilder.Entity("UMFIR.Entidades.ReclamosFacturacionNs.ReclamoSeguro", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CentroAtencion")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("CitaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DiagnosticoPrincipal")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DiagnosticosSecundarios")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DocumentosFaltantes")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EstadoReclamo")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaEnvioReclamo")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaModificacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaPago")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaRespuestaSeguro")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaServicio")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FormaPago")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FormatoEnvio")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("MedicoTratante")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ModificadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<decimal?>("MontoAprobado")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal?>("MontoCopago")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal?>("MontoDeducible")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal?>("MontoPagado")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MontoReclamado")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("MotivoRechazo")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroAutorizacionPago")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroFactura")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroLote")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroReclamo")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroReferenciaPago")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ObservacionesSeguro")
+                        .HasColumnType("text");
+
+                    b.Property<int>("PacienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("PreautorizacionId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ProcedimientosRealizados")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("RequiereDocumentacionAdicional")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("SeguroId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TenantId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TipoReclamo")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ReclamoSeguro");
                 });
 
             modelBuilder.Entity("UMFIR.Entidades.RepuestaNS.ExamenRespuesta", b =>
@@ -2992,9 +4251,6 @@ namespace UMFIR.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("ExamenFisicoId")
-                        .HasColumnType("integer");
 
                     b.Property<int>("IdPaciente")
                         .HasColumnType("integer");
@@ -3022,40 +4278,7 @@ namespace UMFIR.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ExamenFisicoId");
-
                     b.ToTable("ExamenRespuesta");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.RepuestaNS.Respuesta", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<int>("Orden")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("PreguntaId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("RespuestaTexto")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("TipoDato")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PreguntaId");
-
-                    b.ToTable("Respuesta");
                 });
 
             modelBuilder.Entity("UMFIR.Entidades.ResumenesNomina.ResumenesNomina", b =>
@@ -3118,49 +4341,6 @@ namespace UMFIR.Migrations
                     b.ToTable("ResumenesNomina");
                 });
 
-            modelBuilder.Entity("UMFIR.Entidades.SeguroNs.Seguro", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Contacto")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Correo")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Descripcion")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Direccion")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("Fecha")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("RNC")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Telefono")
-                        .HasColumnType("text");
-
-                    b.Property<int>("TenantId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("UserName")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Seguro");
-                });
-
             modelBuilder.Entity("UMFIR.Entidades.SeguroNs.Seguros", b =>
                 {
                     b.Property<int>("Id")
@@ -3187,6 +4367,9 @@ namespace UMFIR.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
+                    b.Property<int>("PagoDiferencia")
+                        .HasColumnType("integer");
+
                     b.Property<string>("RNC")
                         .HasColumnType("text");
 
@@ -3199,41 +4382,12 @@ namespace UMFIR.Migrations
                     b.Property<string>("UserName")
                         .HasColumnType("text");
 
+                    b.Property<bool>("esRiesgoLaboral")
+                        .HasColumnType("boolean");
+
                     b.HasKey("Id");
 
                     b.ToTable("Seguros");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.TemasNs.Tema", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("FechaCreacion")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("NombreTema")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("Orden")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("TenantId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("UserName")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Tema");
                 });
 
             modelBuilder.Entity("UMFIR.MultiTenancy.Tenant", b =>
@@ -3545,6 +4699,17 @@ namespace UMFIR.Migrations
                     b.Navigation("Empleado");
                 });
 
+            modelBuilder.Entity("UMFIR.Entidades.ExamenFisicoNs.RespuestaExamenFisico", b =>
+                {
+                    b.HasOne("UMFIR.Entidades.ExamenFisicoNs.ExamenFisico", "ExamenFisico")
+                        .WithMany()
+                        .HasForeignKey("ExamenFisicoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExamenFisico");
+                });
+
             modelBuilder.Entity("UMFIR.Entidades.ListaValoresNs.ListaValores", b =>
                 {
                     b.HasOne("UMFIR.Entidades.Dir_ListaValoresNs.Dir_ListaValores", null)
@@ -3609,31 +4774,6 @@ namespace UMFIR.Migrations
                     b.Navigation("ConceptoPrestamo");
 
                     b.Navigation("Empleado");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.PreguntasNs.Pregunta", b =>
-                {
-                    b.HasOne("UMFIR.Entidades.TemasNs.Tema", null)
-                        .WithMany("Preguntas")
-                        .HasForeignKey("TemaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.RepuestaNS.ExamenRespuesta", b =>
-                {
-                    b.HasOne("UMFIR.Entidades.ExamenFisicoNs.ExamenFisico", null)
-                        .WithMany("ExamenRespuesta")
-                        .HasForeignKey("ExamenFisicoId");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.RepuestaNS.Respuesta", b =>
-                {
-                    b.HasOne("UMFIR.Entidades.PreguntasNs.Pregunta", null)
-                        .WithMany("Respuesta")
-                        .HasForeignKey("PreguntaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("UMFIR.Entidades.ResumenesNomina.ResumenesNomina", b =>
@@ -3751,21 +4891,6 @@ namespace UMFIR.Migrations
             modelBuilder.Entity("UMFIR.Entidades.Dir_ListaValoresNs.Dir_ListaValores", b =>
                 {
                     b.Navigation("ListaValores");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.ExamenFisicoNs.ExamenFisico", b =>
-                {
-                    b.Navigation("ExamenRespuesta");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.PreguntasNs.Pregunta", b =>
-                {
-                    b.Navigation("Respuesta");
-                });
-
-            modelBuilder.Entity("UMFIR.Entidades.TemasNs.Tema", b =>
-                {
-                    b.Navigation("Preguntas");
                 });
 #pragma warning restore 612, 618
         }

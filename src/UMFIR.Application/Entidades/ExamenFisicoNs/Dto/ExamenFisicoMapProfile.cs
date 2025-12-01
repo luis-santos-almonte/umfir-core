@@ -6,8 +6,13 @@ namespace UMFIR.Entidades.ExamenFisicoNs.Dto
     {
         public ExamenFisicoMapProfile()
         {
+
             CreateMap<ExamenFisico, ExamenFisicoDto>();
-            CreateMap<ExamenFisicoDto, ExamenFisico>();
+            CreateMap<CrearEditarExamenFisicoDto, ExamenFisico>();
+
+            // Mapeos automáticos para RespuestaExamenFisico
+            CreateMap<RespuestaExamenFisico, RespuestaExamenFisicoDto>();
+            CreateMap<GuardarRespuestaExamenFisicoInput, RespuestaExamenFisico>();
         }
     }
 }

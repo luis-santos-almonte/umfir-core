@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Dynamic.Core;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -13,10 +8,14 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Dynamic.Core;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.ActivoFijo;
 using UMFIR.Entidades.GrupoActivo;
-using UMFIR.Entidades.ActivoFijo.Dto;
 using UMFIR.Entidades.MovimientoActivo.Dto;
 
 namespace UMFIR.Entidades.MovimientoActivo
@@ -94,25 +93,25 @@ namespace UMFIR.Entidades.MovimientoActivo
             try
             {
                 List<ActivosFijos> activos = (from activoFijo in _activoRepository.GetAll()
-                        join grupoActivo in _grupoActivoRepository.GetAll() on activoFijo.IDGrupo equals grupoActivo.Id
-                        where activoFijo.TenantId == _abpSession.TenantId
-                        where activoFijo.IsActive && grupoActivo.IsActive
-                        select new ActivosFijos
-                        {
-                            Id = activoFijo.Id,
-                            Descripcion = activoFijo.Descripcion,
-                            IDGrupo = activoFijo.IDGrupo,
-                            Precio = activoFijo.Precio,
-                            Cantidad = activoFijo.Cantidad,
-                            Total = activoFijo.Total,
-                            MontoDepreciadoAcumulado = activoFijo.MontoDepreciadoAcumulado,
-                            FechaIngreso = activoFijo.FechaIngreso,
-                            TenantId = activoFijo.TenantId,
-                            IsActive = activoFijo.IsActive,
-                            CreatedAt = activoFijo.CreatedAt,
-                            UpdatedAt = activoFijo.UpdatedAt,
-                            GruposActivos = grupoActivo
-                        })
+                                              join grupoActivo in _grupoActivoRepository.GetAll() on activoFijo.IDGrupo equals grupoActivo.Id
+                                              where activoFijo.TenantId == _abpSession.TenantId
+                                              where activoFijo.IsActive && grupoActivo.IsActive
+                                              select new ActivosFijos
+                                              {
+                                                  Id = activoFijo.Id,
+                                                  Descripcion = activoFijo.Descripcion,
+                                                  IDGrupo = activoFijo.IDGrupo,
+                                                  Precio = activoFijo.Precio,
+                                                  Cantidad = activoFijo.Cantidad,
+                                                  Total = activoFijo.Total,
+                                                  MontoDepreciadoAcumulado = activoFijo.MontoDepreciadoAcumulado,
+                                                  FechaIngreso = activoFijo.FechaIngreso,
+                                                  TenantId = activoFijo.TenantId,
+                                                  IsActive = activoFijo.IsActive,
+                                                  CreatedAt = activoFijo.CreatedAt,
+                                                  UpdatedAt = activoFijo.UpdatedAt,
+                                                  GruposActivos = grupoActivo
+                                              })
                     .Where(x => x.MontoDepreciadoAcumulado < (x.Cantidad * x.Precio))
                     .OrderByDescending(x => x.Id)
                     .ToList();
@@ -160,17 +159,17 @@ namespace UMFIR.Entidades.MovimientoActivo
             {
                 int id;
                 var query = (from movimiento in _movimientoActivoRepository.GetAll()
-                        join activo in _activoRepository.GetAll() on movimiento.IDActivo equals activo.Id
-                        where movimiento.TenantId == _abpSession.TenantId
-                        select new MovimientoActivoDto()
-                        {
-                            Id = movimiento.Id,
-                            Fecha = movimiento.Fecha,
-                            MontoDepreciado = movimiento.MontoDepreciado,
-                            CurrentYear = movimiento.CurrentYear,
-                            IsActive = movimiento.IsActive,
-                            Activo = activo
-                        }).WhereIf(!input.Keyword.IsNullOrWhiteSpace(),
+                             join activo in _activoRepository.GetAll() on movimiento.IDActivo equals activo.Id
+                             where movimiento.TenantId == _abpSession.TenantId
+                             select new MovimientoActivoDto()
+                             {
+                                 Id = movimiento.Id,
+                                 Fecha = movimiento.Fecha,
+                                 MontoDepreciado = movimiento.MontoDepreciado,
+                                 CurrentYear = movimiento.CurrentYear,
+                                 IsActive = movimiento.IsActive,
+                                 Activo = activo
+                             }).WhereIf(!input.Keyword.IsNullOrWhiteSpace(),
                         x => (x.Activo != null && x.Activo.Descripcion != null &&
                               x.Activo.Descripcion.ToLower().Contains(input.Keyword.ToLower())) ||
                              (x.Activo != null && x.Activo.GruposActivos != null &&

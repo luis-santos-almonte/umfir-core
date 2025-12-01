@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using UMFIR.Entidades.Material;
 
 namespace UMFIR.Entidades.Material.Dto
 {

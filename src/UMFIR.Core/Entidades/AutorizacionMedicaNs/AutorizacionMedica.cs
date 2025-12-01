@@ -1,6 +1,7 @@
 ﻿using Abp.Domain.Entities;
 using System;
 using System.ComponentModel.DataAnnotations.Schema;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace UMFIR.Entidades.AutorizacionMedicaNs
 {
@@ -8,6 +9,7 @@ namespace UMFIR.Entidades.AutorizacionMedicaNs
     public class AutorizacionMedica : Entity<int>
     {
         public int IdPaciente { get; set; }
+        public int IdSeguro { get; set; }
         public string NoAutorizacion { get; set; }
         public int IdDiagnostico { get; set; }
         public string Tipomotivo { get; set; }
@@ -23,5 +25,19 @@ namespace UMFIR.Entidades.AutorizacionMedicaNs
         public bool IsActive { get; set; }
 
         public string UserName { get; set; }
+        public string Estado { get; set; }
+        public int? Lote { get; set; }
+        public string   Ncf { get; set; }
+        public bool IndSel { get; set; }
+        public string tipoEvento { get; set; }
+        public bool esEventoLaboral { get; set; }
+        public int? idSeguroCobertura { get; set; }
+        public string numeroEventoLaboral { get; set; }
+        public string empleadorNombre { get; set; }
+        public string empleadorRNC { get; set; }
+
+        public DateTime? fechaEvento { get; set; }
+        public string descripcionEvento { get; set; }
+        public bool autorizadoPorSRL { get; set; }
     }
 }

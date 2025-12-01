@@ -23,6 +23,6 @@ namespace UMFIR.Entidades.SeguroNs
 
         public DateTime Fecha { get; set; }
         public string UserName { get; set; }
-
+        public bool esRiesgoLaboral { get; set; }
     }
 }

@@ -254,3 +254,4 @@ paket-files/
 src/UMFIR.Web.Mvc/secrets.json
 src/UMFIR.Web.Host/secrets.json
 src/UMFIR.Migrator/secrets.json
+/src/UMFIR.Web.Host/App_Data/Logs/Logs.txt

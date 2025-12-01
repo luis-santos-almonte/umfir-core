@@ -1,9 +1,7 @@
-﻿using System;
-using Abp.Application.Services.Dto;
+﻿using Abp.Application.Services.Dto;
 using Abp.AutoMapper;
+using System;
 using UMFIR.Entidades.Material;
-using UMFIR.Entidades.Material.Dto;
-using UMFIR.Entidades.MovimientoMaterial;
 
 namespace UMFIR.Entidades.MovimientoMaterial.Dto
 {

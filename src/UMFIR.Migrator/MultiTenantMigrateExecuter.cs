@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Data.Common;
 using Abp.Data;
 using Abp.Dependency;
 using Abp.Domain.Repositories;
@@ -8,6 +5,9 @@ using Abp.Domain.Uow;
 using Abp.Extensions;
 using Abp.MultiTenancy;
 using Abp.Runtime.Security;
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
 using UMFIR.EntityFrameworkCore;
 using UMFIR.EntityFrameworkCore.Seed;
 using UMFIR.MultiTenancy;

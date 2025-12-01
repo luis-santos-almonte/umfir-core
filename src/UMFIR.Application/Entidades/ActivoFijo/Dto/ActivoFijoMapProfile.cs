@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using UMFIR.Entidades.MovimientosNomina.Dto;
 
 namespace UMFIR.Entidades.ActivoFijo.Dto
 {

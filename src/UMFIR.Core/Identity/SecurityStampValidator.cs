@@ -1,12 +1,11 @@
-﻿using Microsoft.AspNetCore.Authentication;
+﻿using Abp.Authorization;
+using Abp.Domain.Uow;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Abp.Authorization;
 using UMFIR.Authorization.Roles;
 using UMFIR.Authorization.Users;
 using UMFIR.MultiTenancy;
-using Microsoft.Extensions.Logging;
-using Abp.Domain.Uow;
 
 namespace UMFIR.Identity
 {

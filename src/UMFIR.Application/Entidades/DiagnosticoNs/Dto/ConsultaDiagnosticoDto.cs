@@ -12,7 +12,7 @@ namespace UMFIR.Entidades.DiagnosticoNs.Dto
         public string Diagnosticos { get; set; }
         public string Procedimiento { get; set; }
         public string PlanAseguir { get; set; }
-
+        public string TerapiaOcupacional { get; set; }
         public int Id { get; set; }
         public string UserName { get; set; }
 

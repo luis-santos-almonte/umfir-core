@@ -1,16 +1,24 @@
 ﻿using Abp.Application.Services.Dto;
 using Abp.AutoMapper;
-using System.Collections.Generic;
-using UMFIR.Entidades.RepuestaNS;
 
 namespace UMFIR.Entidades.ExamenFisicoNs.Dto
 {
     [AutoMapTo(typeof(ExamenFisico))]
     public class ExamenFisicoDto : EntityDto<int>
-    {
-        public int IdPaciente { get; set; }
-        public int IdPregunta { get; set; }
+    { 
         public string Pregunta { get; set; }
-        public ICollection<ExamenRespuesta> ExamenRespuesta { get; set; }
+        public string Respuesta1 { get; set; }
+        public string Respuesta2 { get; set; }
+        public string Respuesta3 { get; set; }
+        public string Respuesta4 { get; set; }
+        public string Respuesta5 { get; set; }
+        public string Comentarios { get; set; }
+        public string Caracteristica { get; set; }
+        public string Especialidad { get; set; }
+        public int Orden { get; set; }
+        public bool IsActive { get; set; }
+        public int ordengrupo { get; set; }
+        public string TipoPersona { get; set; }
+        public string respuestaseleccionada { get; set; }
     }
 }

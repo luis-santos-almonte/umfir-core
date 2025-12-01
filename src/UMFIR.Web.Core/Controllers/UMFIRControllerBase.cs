@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace UMFIR.Controllers
 {
-    public abstract class UMFIRControllerBase: AbpController
+    public abstract class UMFIRControllerBase : AbpController
     {
         protected UMFIRControllerBase()
         {

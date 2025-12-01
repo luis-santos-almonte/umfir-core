@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -12,13 +8,16 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.ConceptoISR.Dto;
 
 namespace UMFIR.Entidades.ConceptoISR
-{
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_ISR)]
+{ 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_GrupoFinanzas, PermissionNames.Pages_ISR)]
     public class ConceptoISRAppService :
         AsyncCrudAppService<ConceptoISR, ConceptoISRDto, int, PagedConceptoISRResultRequestDto, ConceptoISRDto,
             ConceptoISRDto>, IConceptoISRAppService
@@ -90,7 +89,7 @@ namespace UMFIR.Entidades.ConceptoISR
                     .WhereIf(!input.Keyword.IsNullOrWhiteSpace(), x => (int.TryParse(input.Keyword, out id) && x.Id == id)
                     )
                     .WhereIf(_abpSession.TenantId != null, p => p.TenantId.Equals(_abpSession.TenantId))
-                    .OrderByDescending(x=>x.Id)
+                    .OrderByDescending(x => x.Id)
                     .ToList();
 
                 List<ConceptoISR> lista = query

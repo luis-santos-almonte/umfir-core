@@ -1,14 +1,17 @@
-﻿using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Abp.Modules;
+﻿using Abp.Modules;
 using Abp.Reflection.Extensions;
+using Castle.Components.DictionaryAdapter;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using System.Runtime.InteropServices;
 using UMFIR.Configuration;
 
 namespace UMFIR.Web.Host.Startup
 {
     [DependsOn(
-       typeof(UMFIRWebCoreModule))]
-    public class UMFIRWebHostModule: AbpModule
+       typeof(UMFIRWebCoreModule)) 
+ ]
+    public class UMFIRWebHostModule : AbpModule
     {
         private readonly IWebHostEnvironment _env;
         private readonly IConfigurationRoot _appConfiguration;

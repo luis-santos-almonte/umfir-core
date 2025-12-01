@@ -1,9 +1,9 @@
-﻿using System.Linq;
-using Microsoft.EntityFrameworkCore;
-using Abp.Configuration;
+﻿using Abp.Configuration;
 using Abp.Localization;
 using Abp.MultiTenancy;
 using Abp.Net.Mail;
+using Microsoft.EntityFrameworkCore;
+using System.Linq;
 
 namespace UMFIR.EntityFrameworkCore.Seed.Host
 {
