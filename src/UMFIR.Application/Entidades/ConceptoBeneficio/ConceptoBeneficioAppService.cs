@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -12,13 +8,17 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.ConceptoBeneficio.Dto;
 
 namespace UMFIR.Entidades.ConceptoBeneficio
-{
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_Beneficios)] 
+{ 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_GrupoFinanzas, PermissionNames.Pages_Beneficios)]
+
     public class ConceptoBeneficioAppService :
         AsyncCrudAppService<ConceptoBeneficios, ConceptoBeneficioDto, int, PagedConceptoBeneficioResultRequestDto, ConceptoBeneficioDto, ConceptoBeneficioDto>,
         IConceptoBeneficioAppService
@@ -106,7 +106,7 @@ namespace UMFIR.Entidades.ConceptoBeneficio
                     .WhereIf(_abpSession.TenantId != null, p => p.TenantId.Equals(_abpSession.TenantId))
                     .OrderByDescending(x => x.Id)
                     .ToList();
-                
+
                 List<ConceptoBeneficios> lista = query
                     .Skip(input.SkipCount)
                     .Take(input.MaxResultCount)

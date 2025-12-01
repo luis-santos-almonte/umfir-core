@@ -1,18 +1,18 @@
-﻿using System;
-using System.Text;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.IdentityModel.Tokens;
-using Abp.AspNetCore;
+﻿using Abp.AspNetCore;
 using Abp.AspNetCore.Configuration;
 using Abp.AspNetCore.SignalR;
 using Abp.Modules;
 using Abp.Reflection.Extensions;
 using Abp.Zero.Configuration;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.ApplicationParts;
+using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
+using System;
+using System.Text;
 using UMFIR.Authentication.JwtBearer;
 using UMFIR.Configuration;
 using UMFIR.EntityFrameworkCore;
-using Microsoft.AspNetCore.Mvc.ApplicationParts;
 
 namespace UMFIR
 {
@@ -20,7 +20,7 @@ namespace UMFIR
          typeof(UMFIRApplicationModule),
          typeof(UMFIREntityFrameworkModule),
          typeof(AbpAspNetCoreModule)
-        ,typeof(AbpAspNetCoreSignalRModule)
+        , typeof(AbpAspNetCoreSignalRModule)
      )]
     public class UMFIRWebCoreModule : AbpModule
     {

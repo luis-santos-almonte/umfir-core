@@ -1,6 +1,6 @@
-﻿using System;
-using Abp.Application.Services.Dto;
+﻿using Abp.Application.Services.Dto;
 using Abp.AutoMapper;
+using System;
 
 namespace UMFIR.Entidades.MovimientosNomina.Dto
 {

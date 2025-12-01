@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Abp.Domain.Entities;
+using System;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Abp.Domain.Entities;
 
 namespace UMFIR.Entidades.MovimientosNomina
 {
@@ -13,8 +9,8 @@ namespace UMFIR.Entidades.MovimientosNomina
     {
         public int IDEmpleado { get; set; }
         public int IDConceptoIngreso { get; set; }
-        public int IDConceptoDeduccion{ get; set; }
-        public int IDConceptoBeneficio{ get; set; }
+        public int IDConceptoDeduccion { get; set; }
+        public int IDConceptoBeneficio { get; set; }
         public int IDConceptoISR { get; set; }
         public int IDConceptoPrestamo { get; set; }
         public int IDResumenNomina { get; set; }

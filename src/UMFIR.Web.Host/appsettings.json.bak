@@ -1,0 +1,49 @@
+﻿{
+  "ConnectionStrings": {
+    // "Default": "Server=192.168.0.223;Port=5432;Database=DBUMFIR;User Id=postgres;Password=admin;Pooling=true;Minimum Pool Size=5;Maximum Pool Size=100;Connection Idle Lifetime=300;Command Timeout=60;"
+    "Default": "Server=localhost;Port=5432;Database=BDUMFIRD;User Id=postgres;Password=admin;Pooling=true;"
+  },
+  "App": {
+    "UiTheme": "LeptonX",
+    "DisableStyles": true, // Configuración personalizada (si la aplicación lo permite)
+    "ServerRootAddress": "https://localhost:44311/",
+    "ClientRootAddress": "http://localhost:4200/",
+    "CorsOrigins": "http://localhost:4200,http://localhost:44311,http://localhost:3000,http://*.AbpDocker.com"
+  },
+  "Authentication": {
+    "JwtBearer": {
+      "IsEnabled": "true",
+      "SecurityKey": "UMFIR_BAFF33C5E90A4883864F2A83F189C7CE",
+      "Issuer": "UMFIR",
+      "Audience": "UMFIR"
+    }
+  },
+  "Kestrel": {
+    "Endpoints": {
+      "Http": {
+        "Url": "https://localhost:44311/"
+      }
+    }
+  },
+  "Swagger": {
+    "ShowSummaries": false
+  },
+  "AbpDocker_Web_Docker": {
+    "ClientId": "AbpDocker_Web_Docker",
+    "ClientSecret": "1q2w3e*",
+    "RootUrl": "http://host.docker.internal:9005"
+  },
+  "AllowedHosts": "*",
+  "CorsSettings": {
+    "AllowedOrigins": [ "http://localhost:4200" ],
+    "AllowedHeaders": [ "*" ],
+    "AllowedMethods": [ "GET", "POST", "PUT", "DELETE" ]
+  },
+ 
+    "FileStorage": {
+      "BasePath": "wwwroot/Pacientes",
+      "BaseUrl": "https://localhost:44311/Pacientes",
+      "MaxFileSizeMB": 10,
+      "AllowedExtensions": [ ".jpg", ".jpeg", ".png", ".pdf", ".doc", ".docx" ]
+    }
+  }

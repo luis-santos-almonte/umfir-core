@@ -1,8 +1,8 @@
-using System.ComponentModel.DataAnnotations;
 using Abp.Auditing;
 using Abp.Authorization.Users;
 using Abp.AutoMapper;
 using Abp.Runtime.Validation;
+using System.ComponentModel.DataAnnotations;
 using UMFIR.Authorization.Users;
 
 namespace UMFIR.Users.Dto

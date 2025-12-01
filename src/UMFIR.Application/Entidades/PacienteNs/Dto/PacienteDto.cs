@@ -17,7 +17,6 @@ namespace UMFIR.Entidades.PacienteNs.Dto
         public string Telefono { get; set; }
         public string Correo { get; set; }
 
-        public string Nss { get; set; }
 
         public string Direccion { get; set; }
         public string UserName { get; set; }
@@ -26,6 +25,8 @@ namespace UMFIR.Entidades.PacienteNs.Dto
         public int IdSeguro { get; set; }
         public int TenantId { get; set; }
         public string numeroAfiliado { get; set; }
+
+        public string Nss { get; set; }
         public bool IsActive { get; set; }
 
     }

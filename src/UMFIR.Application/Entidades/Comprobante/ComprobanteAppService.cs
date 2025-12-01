@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -13,14 +9,19 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.Comprobante.Dto;
 using UMFIR.Entidades.ComprobanteDetalle;
 
 namespace UMFIR.Entidades.Comprobante
-{
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_Comprobantes)]
+{ 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_Comprobantes, PermissionNames.Pages_GrupoFinanzas)]
+
+
     public class ComprobanteAppService : AsyncCrudAppService<Comprobantes, ComprobanteDto, int, PagedComprobanteResultRequestDto, ComprobanteDto, ComprobanteDto>, IComprobanteAppService
     {
         private readonly IRepository<Comprobantes, int> _comprobanteRepository;

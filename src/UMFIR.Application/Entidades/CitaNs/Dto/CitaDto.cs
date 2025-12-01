@@ -1,7 +1,5 @@
 ﻿using Abp.Application.Services.Dto;
 using Abp.AutoMapper;
-using Abp.MultiTenancy;
-using Microsoft.AspNetCore.Mvc;
 using System;
 using System.ComponentModel.DataAnnotations;
 
@@ -12,49 +10,53 @@ namespace UMFIR.Entidades.CitaNs.Dto
     {
         public int TenantId { get; set; }
         public string UserName { get; set; }
-        public int IdPaciente { get; set; }
 
-        // [Required(ErrorMessage = "El Nombre es obligatorio")]
-        [StringLength(AbpTenantBase.MaxNameLength)]
+        [Required(ErrorMessage = "El Nombre es obligatorio")]
+        [StringLength(100, ErrorMessage = "El {0} debe ser al menos {2} y máximo de {1} caracteres ", MinimumLength = 3)]
         [Display(Name = "Nombres Apellidos")]
         public string NombreApellido { get; set; }
 
-        //[Required(ErrorMessage = "El Teléfono es obligatorio")]
-        [DataType(DataType.PhoneNumber)]
-        [Display(Name = "Teléfono")]
         public string Telefono { get; set; }
 
-        // [DataType(DataType.EmailAddress, ErrorMessage = "El correo no es valido.")]
+        [DataType(DataType.EmailAddress, ErrorMessage = "El correo no es valido.")]
         [Display(Name = "Correo")]
         public string Correo { get; set; }
 
-        //   [Required(ErrorMessage = "El Motivo de la  Cita es obligatorio")]
-        [Display(Name = "Tipo de Cita")]
+        public string identificacion { get; set; }
+
+
         public string TipoCita { get; set; }
 
-        [Display(Name = "Motivo Cita")]
-        public string MotivoCita { get; set; }
 
-        //[Required(ErrorMessage = "El Nss es obligatorio")]
-        [MaxLength(50)]
-        [Display(Name = "Nss")]
-        public string Nss { get; set; }
-
-        [DataType(DataType.DateTime)]
-        [BindProperty, DisplayFormat(DataFormatString = "{0:yyyy-MM-ddTHH:mm}")]
         public DateTime Fecha { get; set; }
         public bool IsActive { get; set; }
-
-        [DataType(DataType.Date)]
+        public int Hora { get; set; }
+        public int Minuto { get; set; }
         public DateTime FechaCreacion { get; set; }
-        public int IdSeguro { get; set; }
-        public string AutorizacionMed { get; set; }
-        public int MontoTotal { get; set; }
-        public int MontoSeguro { get; set; }
-        public int MontoEfectivo { get; set; }
+        public int? idPaciente { get; set; }
 
-        public int noreferencia { get; set; }
-        public int CantTerapia { get; set; }
-        public string dias { get; set; }
+        public string nss { get; set; }
+        public int? monto { get; set; }
+        public int? idSeguro { get; set; }
+        public int? MontoSeguro { get; set; }
+        public string Direccion { get; set; }
+        public string? NumAutorizacion { get; set; }
+        public int? NumDiagTerapia { get; set; }
+        public string Estado { get; set; }
+        public DateTime? FechaCierre { get; set; }
+        public string? ObservCita { get; set; }
+        public string? ObservTerapia { get; set; }
+        public int? NumMovContab { get; set; }
+        public string? UserTerapista { get; set; }
+
+        // Riesgo Laboral fields
+        public bool EsRiesgoLaboral { get; set; }
+        public string NumeroEventoLaboral { get; set; }
+        public string EmpleadorNombre { get; set; }
+        public string EmpleadorRNC { get; set; }
+        public DateTime? FechaEventoLaboral { get; set; }
+        public string DescripcionEventoLaboral { get; set; }
+        public bool? AutorizadoPorSRL { get; set; }
+        public int? IdSeguroRiesgoLaboral { get; set; }
     }
 }

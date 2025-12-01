@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -12,17 +8,20 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.ConceptoPrestamo.Dto;
 
 namespace UMFIR.Entidades.ConceptoPrestamo
-{
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_Prestamos)]
-   public class ConceptoPrestamoAppService :
+{ 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_GrupoFinanzas, PermissionNames.Pages_Prestamos)]
+    public class ConceptoPrestamoAppService :
        AsyncCrudAppService<ConceptoPrestamos, ConceptoPrestamoDto, int, PagedConceptoPrestamoResultRequestDto,
            ConceptoPrestamoDto, ConceptoPrestamoDto>, IConceptoPrestamoAppService
-   {
+    {
         private readonly IRepository<ConceptoPrestamos, int> _conceptoPrestamoRepository;
         private readonly IAbpSession _abpSession;
         private readonly LogInManager _logInManager;
@@ -169,7 +168,7 @@ namespace UMFIR.Entidades.ConceptoPrestamo
             {
                 int number;
                 var query = _conceptoPrestamoRepository.GetAll()
-                    .Where(x=>x.IDEmpleado.Equals(idEmpleado) && x.IsActive.Equals(true) && x.MontoRestante>0)
+                    .Where(x => x.IDEmpleado.Equals(idEmpleado) && x.IsActive.Equals(true) && x.MontoRestante > 0)
                     .WhereIf(_abpSession.TenantId != null, p => p.TenantId.Equals(_abpSession.TenantId))
                     .OrderByDescending(x => x.Id)
                     .ToList();
@@ -228,5 +227,5 @@ namespace UMFIR.Entidades.ConceptoPrestamo
         {
             identityResult.CheckErrors(LocalizationManager);
         }
-   }
+    }
 }

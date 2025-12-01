@@ -1,5 +1,4 @@
 ﻿using Abp.Domain.Entities;
-using System;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace UMFIR.Entidades.DiagnosticoNs
@@ -8,7 +7,7 @@ namespace UMFIR.Entidades.DiagnosticoNs
     public class CIE10 : Entity<int>
     {
         public int Codigo { get; set; }
-        public string Descripcion { get; set; } 
+        public string Descripcion { get; set; }
 
     }
 }

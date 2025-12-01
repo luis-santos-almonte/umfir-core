@@ -70,13 +70,15 @@ namespace UMFIR.Entidades.ListaValoresNs
         public async Task<List<ListaDto>> GetFiltrarAsync(string tipoLista, string descripcion, int paginaActual, int elementosPorPagina)
         {
 
-            var query = await _listaManager.FlitrarListaValores(tipoLista, descripcion);
-            // Calcular el índice de inicio y la cantidad de elementos a tomar para la paginación
+           var query = await _listaManager.FlitrarListaValores(tipoLista, descripcion);
+
+            // Calcular el índice de inicio y la cantidad de elemengetFiltrartos a tomar para la paginación
             int indiceInicio = (paginaActual - 1) * elementosPorPagina;
             // var result = query.Select(x => new ListaDto { codigo = x.codigo, Descripcion = x.Descripcion, Id = x.Id }).ToList();
-            var result = query.Skip(indiceInicio)
+            var result = query
+                               .Skip(indiceInicio)
                               .Take(elementosPorPagina)
-                              .Select(x => new ListaDto { codigo = x.codigo, Descripcion = x.Descripcion})
+                              .Select(x => new ListaDto { codigo = x.codigo, Descripcion = x.Descripcion })
                               .ToList();
 
             return result;

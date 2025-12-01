@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
-using UMFIR.Entidades.ConceptoPrestamo.Dto;
-using UMFIR.Entidades.ConceptoPrestamo;
+﻿using AutoMapper;
 
 namespace UMFIR.Entidades.ConceptoPrestamo.Dto
 {

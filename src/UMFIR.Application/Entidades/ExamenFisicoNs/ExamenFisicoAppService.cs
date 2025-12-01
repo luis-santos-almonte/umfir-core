@@ -2,210 +2,179 @@
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
-using Abp.IdentityFramework;
+using Abp.Extensions;
+using Abp.Linq.Extensions;
 using Abp.Runtime.Session;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UMFIR.Authorization;
+using UMFIR.Entidades.AutorizacionMedicaNs;
+using UMFIR.Entidades.CitaNs;
+using UMFIR.Entidades.ExamenFisicoNs;
 using UMFIR.Entidades.ExamenFisicoNs.Dto;
-using UMFIR.Entidades.HabitosToxicoNs;
-using UMFIR.Entidades.PreguntasNs;
-using UMFIR.Entidades.RepuestaNS;
-using UMFIR.Entidades.TemasNs;
+using UMFIR.Entidades.ListaValoresNs;
+using UMFIR.Entidades.PacienteNs;
+using PagedExamenFisicoResultRequestDto = UMFIR.Entidades.ExamenFisicoNs.Dto.PagedExamenFisicoResultRequestDto;
 
-namespace UMFIR.Entidades.ExamenFisicoNs
+namespace MiProyecto.ExamenesFisicos
 {
-    [AbpAuthorize(PermissionNames.Pages_ExamenFisico)]
-    public class ExamenFisicoAppService : AsyncCrudAppService<ExamenFisico, ExamenFisicoDto, int, PagedHTResultRequestDto, ExamenFisicoDto, ExamenFisicoDto>, IExamenFisicoAppService
 
+    public class ExamenFisicoAppService : AsyncCrudAppService<ExamenFisico, ExamenFisicoDto, int, PagedExamenFisicoResultRequestDto, ExamenFisicoDto, ExamenFisicoDto>, IExamenFisicoAppService
     {
 
+
+
+        private readonly IRepository<RespuestaExamenFisico> _respuestaRepository;
         private readonly IRepository<ExamenFisico> _appRepository;
-        private readonly ITemasAppService TemasRepository;
-        IRepository<Tema> _temasRepository1;
-        IRepository<Pregunta> _preguntaRepository;
-        IRepository<ExamenRespuesta> _respuestaRepository;
+        private readonly ListaValoresAppService _listRepository;
+        private readonly AutorizacionMedicaAppService _autRepository;
+        private readonly CitaAppService _citatRepository;
+        private readonly PacienteAppService _pacienteRepository;
         private readonly IAbpSession _abpSession;
         private readonly LogInManager _logInManager;
+
         public ExamenFisicoAppService(
-            IRepository<ExamenFisico, int> appRepository,
-            IRepository<ExamenFisico> appRepositorys,
-            IRepository<Tema> temasRepository1,
-            IRepository<Pregunta> preguntaRepository,
-            IRepository<ExamenRespuesta> respuestaRepository,
-            IAbpSession abpSession,
-           LogInManager logInManager) : base(appRepository)
+              IRepository<ExamenFisico> apprepository,
+               IRepository<ExamenFisico, int> repository1,
+                IRepository<RespuestaExamenFisico> repository,
+                    ListaValoresAppService listRepository,
+                    PacienteAppService pacienteAppService,
+                    CitaAppService citatRepository,
+                    IAbpSession abpSession,
+                     LogInManager logInManager
+            ) : base(repository1)
         {
-            _appRepository = appRepositorys;
+            _appRepository = apprepository;
+            _respuestaRepository = repository;
             _abpSession = abpSession;
             _logInManager = logInManager;
-            _temasRepository1 = temasRepository1;
+            _listRepository = listRepository;
+            _pacienteRepository = pacienteAppService;
+            _citatRepository = citatRepository;
         }
-
-
-        public Task<PagedResultDto<ExamenFisicoDto>> getExamenFisico(PagedHTResultRequestDto input)
+        public override async Task<PagedResultDto<ExamenFisicoDto>> GetAllAsync(PagedExamenFisicoResultRequestDto input)
         {
-            //que error retorna si no es numerica
-            var isNumeric = int.TryParse(input.Keyword, out int n);
-            int idPaciente = -1;
-            if (isNumeric == true)
-            {
-                idPaciente = Convert.ToInt32(input.Keyword);
-            }
-            if (input.Keyword == null || input.Keyword == "null")
-            {
-                input.Keyword = "";
-            }
+            if (input == null) input = new PagedExamenFisicoResultRequestDto();
+            var filtro = input.Filter ?? string.Empty;
+            var especialidad = input.Especialidad ?? string.Empty;
+
             try
             {
-                var query = _appRepository.GetAll()
-                                           .Where(x => x.IdPaciente == idPaciente)
-                                           .AsNoTracking()
-                                           .OrderByDescending(x => x.Id)
-                                           .AsQueryable();
+                var query = Repository.GetAll()
+                    .WhereIf(!filtro.IsNullOrWhiteSpace(), x =>
+                        (x.Caracteristica != null && x.Caracteristica.Contains(filtro)) ||
+                        (x.Pregunta != null && x.Pregunta.Contains(filtro)))
+                    .WhereIf(!especialidad.IsNullOrWhiteSpace(), x => x.Especialidad == especialidad)
+                    .WhereIf(true, x => x.IsActive) // mantener solo activos; quitar si no aplica
+                    ;
 
-                // query = FilterHelper<Paciente>.FilerByProperties(input.Keyword, query);
-                List<ExamenFisico> lista = query
-                   .Skip(input.SkipCount)
-                   .Take(input.MaxResultCount)
-                   .ToList();
+                var totalCount = await query.CountAsync();
 
-
-                var result = new PagedResultDto<ExamenFisicoDto>(query.Count(), ObjectMapper.Map<List<ExamenFisicoDto>>(lista));
-                return Task.FromResult(result);
-            }
-            catch (Exception e)
-            {
-                var result = new PagedResultDto<ExamenFisicoDto>(0, new List<ExamenFisicoDto>());
-                return Task.FromResult(result);
-            }
-        }
-
-
-        public async Task<List<ExamenFisicoDto>> ObtenerAPPId(int id, int idPaciente)
-        {
-            if (id > 0)
-            {
-                var examenFisicos = await _appRepository.GetAll()
-                    .Include(t => t.ExamenRespuesta)
-                    .Where(t => t.Id == id)
+                var lista = await query
+                    .OrderBy(e => e.Especialidad)
+                    .ThenBy(e => e.ordengrupo)
+                    .ThenBy(e => e.Orden)
+                    .Skip(input.SkipCount)
+                    .Take(input.MaxResultCount)
                     .ToListAsync();
 
-                return examenFisicos.Select(ef => MapExamenFisicoToDto(ef)).ToList();
+                return new PagedResultDto<ExamenFisicoDto>(totalCount, ObjectMapper.Map<List<ExamenFisicoDto>>(lista));
             }
-            else
+            catch (Exception ex)
             {
-                var tema = await _temasRepository1.GetAll()
-                    .Include(t => t.Preguntas)
-                    .ThenInclude(p => p.Respuesta)
-                    .Where(x => x.Id == 1)
-                    .FirstOrDefaultAsync();
+                // Optional: log error
+                return new PagedResultDto<ExamenFisicoDto>(0, new List<ExamenFisicoDto>());
+            }
+        }
 
-                var result = new List<ExamenFisicoDto>();
+        //public override async Task<PagedResultDto<RespuestaExamenFisico>> GetAllAsync(PagedExamenFisicoResultRequestDto input)
+        //{
+        //    var query = _respuestaRepository.GetAll()
+        //       .WhereIf(!string.IsNullOrWhiteSpace(input.idPaciente.ToString()), e => e.PacienteId == input.idPaciente)
+        //       ;
 
-                if (tema != null)
+        //    var totalCount = await query.CountAsync();
+        //    try
+        //    {
+        //        var lista = await query
+        //                 .OrderBy(e => e.ExamenFisico.Caracteristica)
+        //                 .ThenBy(e => e.ExamenFisico.Especialidad)
+        //                 .Skip(input.SkipCount)
+        //                 .Take(input.MaxResultCount)
+        //                 .ToListAsync(); // Usar versión asíncrona
+
+        //        // Mapear entidades a DTOs
+        //        var dtos = ObjectMapper.Map<List<RespuestaExamenFisico>>(lista);
+
+        //        // Devolver resultado paginado
+        //        return new PagedResultDto<RespuestaExamenFisico>(totalCount, dtos);
+
+        //    }
+        //    catch (System.Exception ex)
+        //    {
+        //        var mensaje = ex.Message;
+        //        throw;
+        //    }
+
+
+
+        //}
+
+        [AbpAuthorize]
+        public async Task<List<ExamenFisicoDto>> GetByEspecialidadAsync(string especialidad)
+        {
+            var examenes = await Repository.GetAll()
+                .Where(e => e.Especialidad == especialidad && e.IsActive)
+                .OrderBy(e => e.Caracteristica)
+                .ThenBy(e => e.Orden)
+                .ToListAsync();
+
+            return ObjectMapper.Map<List<ExamenFisicoDto>>(examenes);
+        }
+
+
+        public async Task<string> GuardarRespuestaAsync(int? nIdePaciente, List<RespuestaExamenFisico> input)
+        {
+            if (nIdePaciente == null || input == null || !input.Any())
+                throw new ArgumentException("Los datos del examen físico no pueden estar vacíos.");
+            try
+            {
+                ExamenFisicoPaciente _efp;
+                foreach (var examen in input)
                 {
-                    foreach (var pregunta in tema.Preguntas)
-                    {
-                        var exf = new ExamenFisicoDto
-                        {
-                            IdPaciente = idPaciente,
-                            IdPregunta = pregunta.Id,
-                            Pregunta = pregunta.PreguntaTexto,
-                            ExamenRespuesta = pregunta.Respuesta
-                                .Select(respuesta => new ExamenRespuesta
-                                {
-                                    IdPaciente = idPaciente,
-                                    IdPregunta = pregunta.Id,
-                                    Respuestalabel = respuesta.RespuestaTexto,
-                                    Orden = respuesta.Orden,
-                                    IsActive = false
-                                })
-                                .ToList()
-                        };
-
-                        await this.CreateAsync(exf);
-                        await CurrentUnitOfWork.SaveChangesAsync();
-                        result.Add(exf);
-                    }
+                    
+                    _efp = new();
+                    _efp.IdPaciente = nIdePaciente; // Asegurar que se asigne correctamente
+                    _efp.Pregunta = examen.ExamenFisico.Pregunta;
+                    _efp.Respuesta1 = examen.ExamenFisico.Respuesta1;
+                    _efp.Respuesta2 = examen.ExamenFisico.Respuesta2;
+                    _efp.Respuesta3 = examen.ExamenFisico.Respuesta3;
+                    _efp.Respuesta4 = examen.ExamenFisico.Respuesta4;
+                    _efp.Respuesta5 = examen.ExamenFisico.Respuesta5;
+                    _efp.Caracteristica = examen.ExamenFisico.Caracteristica;
+                    _efp.Comentarios = examen.ExamenFisico.Comentarios;
+                    _efp.Especialidad = examen.ExamenFisico.Especialidad;
+                    _efp.Orden = examen.ExamenFisico.Orden;
+                    _efp.ordengrupo = examen.ExamenFisico.ordengrupo;
+                    _efp.respuestaseleccionada = examen.ExamenFisico.respuestaseleccionada;
+                    _efp.TipoPersona = examen.ExamenFisico.TipoPersona;
+                    _efp.IsActive = examen.ExamenFisico.IsActive;
+                    _pacienteRepository.GuardarExamenFisico(_efp);
                 }
 
-                return result;
+                await CurrentUnitOfWork.SaveChangesAsync();
+                return "OK";
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al guardar el examen físico: {ex.Message}");
+                return "ERROR";  // Devolver después de loguear el error
             }
         }
-
-        private ExamenFisicoDto MapExamenFisicoToDto(ExamenFisico examenFisico)
-        {
-            return new ExamenFisicoDto
-            {
-                IdPaciente = examenFisico.IdPaciente,
-                IdPregunta = examenFisico.IdPregunta,
-                Pregunta = examenFisico.Pregunta,
-                Id = examenFisico.Id,
-                ExamenRespuesta = examenFisico.ExamenRespuesta
-                                .Select(respuesta => new ExamenRespuesta
-                                {
-                                    IdPaciente = examenFisico.IdPaciente,
-                                    IdPregunta = examenFisico.IdPregunta,
-                                    Respuestalabel = respuesta.Respuestalabel,
-                                    Orden = respuesta.Orden,
-                                    IsActive = respuesta.IsActive
-                                })
-                                .ToList()
-            };
-        }
-
-        public override async Task<ExamenFisicoDto> CreateAsync(ExamenFisicoDto input)
-        {
-            CheckCreatePermission();
-            var ent = ObjectMapper.Map<ExamenFisico>(input);
-            var result = await _appRepository.InsertAsync(ent);
-            var lista = new List<ExamenFisico>();
-
-            await CurrentUnitOfWork.SaveChangesAsync();
-            return MapToEntityDto(result);
-        }
-
-
-        public override async Task<ExamenFisicoDto> UpdateAsync(ExamenFisicoDto input)
-        {
-            CheckUpdatePermission();
-            var ent = await _appRepository.GetAsync(input.Id);
-            MapToEntity(input, ent);
-
-            var result = await _appRepository.UpdateAsync(ent);
-
-            await CurrentUnitOfWork.SaveChangesAsync();
-            return MapToEntityDto(ent);
-        }
-
-
-
-        protected override void MapToEntity(ExamenFisicoDto updateInput, ExamenFisico ent)
-        {
-            // Manually mapped since TenantDto contains non-editable properties too.
-            ent.IdPaciente = updateInput.IdPaciente;
-            ent.IdPregunta = updateInput.IdPregunta;
-            ent.Pregunta = updateInput.Pregunta;
-        }
-
-        public override async Task DeleteAsync(EntityDto<int> input)
-        {
-            CheckDeletePermission();
-            var hist = await _appRepository.GetAsync(input.Id);
-            await _appRepository.DeleteAsync(hist);
-            var hca = await _appRepository.GetAsync(input.Id);
-            await _appRepository.DeleteAsync(hca);
-        }
-
-        private void CheckErrors(IdentityResult identityResult)
-        {
-            identityResult.CheckErrors(LocalizationManager);
-        }
+        // Verificar si ya existe una respuesta para este examen y paciente
 
 
     }

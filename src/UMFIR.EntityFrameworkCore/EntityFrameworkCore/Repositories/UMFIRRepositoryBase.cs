@@ -2,6 +2,8 @@
 using Abp.Domain.Repositories;
 using Abp.EntityFrameworkCore;
 using Abp.EntityFrameworkCore.Repositories;
+using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace UMFIR.EntityFrameworkCore.Repositories
 {
@@ -36,4 +38,6 @@ namespace UMFIR.EntityFrameworkCore.Repositories
 
         // Do not add any method here, add to the class above (since this inherits it)!!!
     }
-}
+   
+        
+    }

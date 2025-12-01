@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -12,14 +8,16 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
-using UMFIR.Entidades.GrupoActivo;
 using UMFIR.Entidades.GrupoActivo.Dto;
 
 namespace UMFIR.Entidades.GrupoActivo
-{
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_GruposActivos)]
+{ 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_GruposActivos, PermissionNames.Pages_GrupoFinanzas)]
     public class GrupoActivoAppService : AsyncCrudAppService<GruposActivos, GrupoActivoDto, int, PagedGrupoActivoResultRequestDto, GrupoActivoDto, GrupoActivoDto>, IGrupoActivoAppService
     {
         private readonly IRepository<GruposActivos, int> _grupoActivoRepository;

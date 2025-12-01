@@ -10,14 +10,23 @@
     <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
     <RootNamespace>UMFIR</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+   <NoWarn>$(NoWarn);1591</NoWarn>
   </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="FastReport.Compat" Version="2024.2.17" />
     <PackageReference Include="FastReport.Localization" Version="2024.2.17" />
     <PackageReference Include="FastReport.OpenSource.Data.Postgres" Version="2021.4.0" />
     <PackageReference Include="NPOI" Version="2.7.1" />
+    <PackageReference Include="PdfPig" Version="0.1.12" />
+    <PackageReference Include="Tesseract" Version="5.2.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\UMFIR.Core\UMFIR.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Entidades\OllamaNs\Dto\" />
   </ItemGroup>
 </Project>

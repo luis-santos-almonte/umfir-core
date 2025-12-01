@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -10,18 +6,20 @@ using Abp.Domain.Entities;
 using Abp.Domain.Repositories;
 using Abp.Extensions;
 using Abp.IdentityFramework;
+using Abp.Linq.Extensions;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
 using UMFIR.Entidades.ConceptoBeneficio;
 using UMFIR.Entidades.ConceptoDeduccion;
 using UMFIR.Entidades.ConceptoIngreso;
 using UMFIR.Entidades.ConceptoPrestamo;
 using UMFIR.Entidades.Empleado;
-using UMFIR.Entidades.MovimientosNomina.Dto;
 using UMFIR.Entidades.ResumenesNomina.Dto;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace UMFIR.Entidades.ResumenesNomina
 {
@@ -155,24 +153,24 @@ namespace UMFIR.Entidades.ResumenesNomina
                 int id;
 
                 var query = (from resumen in _resumenNominaRepository.GetAll()
-                        join empleado in _empleadosRepository.GetAll() on resumen.IDEmpleado equals empleado.Id
-                        where resumen.TenantId == _abpSession.TenantId && resumen.Estado == "Pendiente"
-                        select new ResumenesNomina()
-                        {
-                            Id = resumen.Id,
-                            IDEmpleado = resumen.IDEmpleado,
-                            MontoIngresos = resumen.MontoIngresos,
-                            MontoIngresosTSS = resumen.MontoIngresosTSS,
-                            MontoDeducciones = resumen.MontoDeducciones,
-                            MontoBeneficios = resumen.MontoBeneficios,
-                            MontoISR = resumen.MontoISR,
-                            MontoPrestamos = resumen.MontoPrestamos,
-                            Fecha = resumen.Fecha,
-                            Estado = resumen.Estado,
-                            TenantId = resumen.TenantId,
-                            IsActive = resumen.IsActive,
-                            Empleado = empleado
-                        }).WhereIf(!input.Keyword.IsNullOrWhiteSpace(),
+                             join empleado in _empleadosRepository.GetAll() on resumen.IDEmpleado equals empleado.Id
+                             where resumen.TenantId == _abpSession.TenantId && resumen.Estado == "Pendiente"
+                             select new ResumenesNomina()
+                             {
+                                 Id = resumen.Id,
+                                 IDEmpleado = resumen.IDEmpleado,
+                                 MontoIngresos = resumen.MontoIngresos,
+                                 MontoIngresosTSS = resumen.MontoIngresosTSS,
+                                 MontoDeducciones = resumen.MontoDeducciones,
+                                 MontoBeneficios = resumen.MontoBeneficios,
+                                 MontoISR = resumen.MontoISR,
+                                 MontoPrestamos = resumen.MontoPrestamos,
+                                 Fecha = resumen.Fecha,
+                                 Estado = resumen.Estado,
+                                 TenantId = resumen.TenantId,
+                                 IsActive = resumen.IsActive,
+                                 Empleado = empleado
+                             }).WhereIf(!input.Keyword.IsNullOrWhiteSpace(),
                         x => (x.Empleado != null
                               && x.Empleado.Nombres.ToLower().Contains(input.Keyword.ToLower())) ||
                              x.Empleado.Apellidos.ToLower().Contains(input.Keyword.ToLower()) ||
@@ -209,7 +207,7 @@ namespace UMFIR.Entidades.ResumenesNomina
             try
             {
                 var query = _resumenNominaRepository.GetAll()
-                    .Where(x=>x.IDEmpleado.Equals(int.Parse(input.Keyword)))
+                    .Where(x => x.IDEmpleado.Equals(int.Parse(input.Keyword)))
                     .WhereIf(_abpSession.TenantId != null, p => p.TenantId.Equals(_abpSession.TenantId))
                     .ToList();
 
@@ -264,40 +262,6 @@ namespace UMFIR.Entidades.ResumenesNomina
             }
         }
 
-        public Task<PagedResultDto<ResumenNominaDto>> GetResumenesPorFecha(PagedResumenNominaResultRequestDto input)
-        {
-            if (input.Keyword == null || input.Keyword == "null")
-            {
-                input.Keyword = "";
-            }
-
-            try
-            {
-                int id;
-                var query = _resumenNominaRepository.GetAll()
-                    .Where(x => x.IsActive)
-                    .WhereIf(!string.IsNullOrEmpty(input.Keyword),
-                        x => x.Fecha.ToString().ToLower().Contains(input.Keyword))
-                    .WhereIf(_abpSession.TenantId != null, p => p.TenantId.Equals(_abpSession.TenantId))
-                    .OrderByDescending(x => x.Fecha)
-                    .ToList();
-
-                List<ResumenesNomina> lista = query
-                    .Skip(input.SkipCount)
-                    .Take(input.MaxResultCount)
-                    .ToList();
-
-                var result =
-                    new PagedResultDto<ResumenNominaDto>(query.Count(), ObjectMapper.Map<List<ResumenNominaDto>>(lista));
-
-                return Task.FromResult(result);
-            }
-            catch (Exception e)
-            {
-                var result = new PagedResultDto<ResumenNominaDto>(0, new List<ResumenNominaDto>());
-                return Task.FromResult(result);
-            }
-        }
 
         protected override void MapToEntity(ResumenNominaDto updateInput, ResumenesNomina entity)
         {
@@ -326,6 +290,37 @@ namespace UMFIR.Entidades.ResumenesNomina
             CheckDeletePermission();
             var resumenNomina = await _resumenNominaRepository.GetAsync(input.Id);
             await _resumenNominaRepository.DeleteAsync(resumenNomina);
+        }
+
+        public async Task<PagedResultDto<ResumenNominaDto>> GetResumenesPorFecha(string keyword, bool onlyActive, int skipCount, int maxResultCount)
+        {
+            if (keyword == null || keyword == "null")
+            {
+                keyword = "";
+            }
+
+            try
+            {
+                var query = _resumenNominaRepository.GetAll()
+                    .WhereIf(!keyword.IsNullOrWhiteSpace(), x =>
+                        x.Fecha.ToString().Contains(keyword) ||
+                        x.Estado.ToLower().Contains(keyword.ToLower()))
+                    .WhereIf(onlyActive, x => x.IsActive);
+
+                var totalCount = await AsyncQueryableExecuter.CountAsync(query);
+
+                var items = await AsyncQueryableExecuter.ToListAsync(query
+                    .OrderByDescending(x => x.Fecha)
+                    .PageBy(skipCount, maxResultCount));
+
+                var itemsDto = ObjectMapper.Map<List<ResumenNominaDto>>(items);
+
+                return new PagedResultDto<ResumenNominaDto>(totalCount, itemsDto);
+            }
+            catch (Exception e)
+            {
+                throw new Exception($"Error al obtener resumenes de nómina: {e.Message}");
+            }
         }
 
         private void CheckErrors(IdentityResult identityResult)

@@ -1,27 +1,27 @@
-﻿using System;
-using System.Linq;
-using System.Reflection;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Castle.Facilities.Logging;
-using Abp.AspNetCore;
+﻿using Abp.AspNetCore;
 using Abp.AspNetCore.Mvc.Antiforgery;
+using Abp.AspNetCore.SignalR.Hubs;
 using Abp.Castle.Logging.Log4Net;
 using Abp.Extensions;
+using Castle.Facilities.Logging;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.OpenApi.Models;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using UMFIR.Configuration;
 using UMFIR.Identity;
-using Abp.AspNetCore.SignalR.Hubs;
-using Microsoft.Extensions.Hosting;
-using Microsoft.OpenApi.Models;
-using System.IO;
-
-using OpenTelemetry.Resources; 
-using OpenTelemetry.Metrics;
-using OpenTelemetry.Trace;
-using System.Collections.Generic;
+using UMFIR.Web.Host.Startup;
 
 namespace UMFIR.Web.Host.Startup
 {
@@ -51,7 +51,7 @@ namespace UMFIR.Web.Host.Startup
             IdentityRegistrar.Register(services);
             AuthConfigurer.Configure(services, _appConfiguration);
             services.AddSignalR();
- 
+
 
             // Configure CORS for angular2 UI
             services.AddCors(
@@ -68,12 +68,15 @@ namespace UMFIR.Web.Host.Startup
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials()
-                        
+
                 )
             );
 
             // Swagger - Enable this line and the related lines in Configure method to enable swagger UI
             ConfigureSwagger(services);
+
+            // Configure FileStorage settings
+            services.Configure<UMFIR.Shared.FileStorageSettings>(_appConfiguration.GetSection("FileStorage"));
 
             // Configure Abp and Dependency Injection
             services.AddAbpWithoutCreatingServiceProvider<UMFIRWebHostModule>(
@@ -92,10 +95,7 @@ namespace UMFIR.Web.Host.Startup
                      .AddMeter("Microsoft.AspNetCore.Routing", "Microsoft.AspNetCore.Routing", "v1.0.0")
                      .AddMeter("Microsoft.AspNetCore.Server.Kestrel", "Microsoft.AspNetCore.Server.Kestrel", "v1.0.0")
                      .AddAspNetCoreInstrumentation()
-                    .AddRuntimeInstrumentation()
-                    .AddProcessInstrumentation()
-                    .AddPrometheusHttpListener().AddOtlpExporter()
-                    .AddOtlpExporter()
+                     .AddOtlpExporter()
                     );
             services.AddLogging(loggingBuilder =>
             {
@@ -107,14 +107,14 @@ namespace UMFIR.Web.Host.Startup
                     .AddFilter("IdentityServer4", LogLevel.Warning)
                     .AddFilter("Abp", LogLevel.Debug)
                     .AddOpenTelemetry();
-            }); 
+            });
 
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory)
         {
-            
-                 
+
+
             app.UseAbp(options => { options.UseAbpRequestLocalization = false; }); // Initializes ABP framework.
 
             app.UseCors(_defaultCorsPolicyName); // Enable CORS!
@@ -125,16 +125,9 @@ namespace UMFIR.Web.Host.Startup
 
             app.UseAuthentication();
             app.UseAuthorization();
-           
+
 
             app.UseAbpRequestLocalization();
-
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapHub<AbpCommonHub>("/signalr");
-                endpoints.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
-                endpoints.MapControllerRoute("defaultWithArea", "{area}/{controller=Home}/{action=Index}/{id?}");
-            });
 
             // Enable middleware to serve generated Swagger as a JSON endpoint
             app.UseSwagger(c => { c.RouteTemplate = "swagger/{documentName}/swagger.json"; });
@@ -148,6 +141,13 @@ namespace UMFIR.Web.Host.Startup
                     .GetManifestResourceStream("UMFIR.Web.Host.wwwroot.swagger.ui.index.html");
                 options.DisplayRequestDuration(); // Controls the display of the request duration (in milliseconds) for "Try it out" requests.
             }); // URL: /swagger
+
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapHub<AbpCommonHub>("/signalr");
+                endpoints.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+                endpoints.MapControllerRoute("defaultWithArea", "{area}/{controller=Home}/{action=Index}/{id?}");
+            });
         }
 
         private void ConfigureSwagger(IServiceCollection services)
@@ -184,6 +184,16 @@ namespace UMFIR.Web.Host.Startup
                     Type = SecuritySchemeType.ApiKey
                 });
 
+                // Configuración para IFormFile - Soporte de archivos
+                options.MapType<IFormFile>(() => new OpenApiSchema
+                {
+                    Type = "string",
+                    Format = "binary"
+                });
+
+                // Filtro personalizado para manejar file uploads con [FromForm]
+                options.OperationFilter<FileUploadOperationFilter>();
+
                 //add summaries to swagger
                 bool canShowSummaries = _appConfiguration.GetValue<bool>("Swagger:ShowSummaries");
                 if (canShowSummaries)
@@ -202,8 +212,8 @@ namespace UMFIR.Web.Host.Startup
                 }
             });
         }
-        
-           
-         
+
+
+
     }
 }

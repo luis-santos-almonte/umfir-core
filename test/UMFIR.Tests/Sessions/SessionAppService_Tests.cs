@@ -1,7 +1,7 @@
-﻿using System.Threading.Tasks;
-using Shouldly;
-using Xunit;
+﻿using Shouldly;
+using System.Threading.Tasks;
 using UMFIR.Sessions;
+using Xunit;
 
 namespace UMFIR.Tests.Sessions
 {

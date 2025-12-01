@@ -1,10 +1,9 @@
-﻿using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Shouldly;
-using Xunit;
-using Abp.Application.Services.Dto;
+using System.Threading.Tasks;
 using UMFIR.Users;
 using UMFIR.Users.Dto;
+using Xunit;
 
 namespace UMFIR.Tests.Users
 {
@@ -21,7 +20,7 @@ namespace UMFIR.Tests.Users
         public async Task GetUsers_Test()
         {
             // Act
-            var output = await _userAppService.GetAllAsync(new PagedUserResultRequestDto{MaxResultCount=20, SkipCount=0} );
+            var output = await _userAppService.GetAllAsync(new PagedUserResultRequestDto { MaxResultCount = 20, SkipCount = 0 });
 
             // Assert
             output.Items.Count.ShouldBeGreaterThan(0);

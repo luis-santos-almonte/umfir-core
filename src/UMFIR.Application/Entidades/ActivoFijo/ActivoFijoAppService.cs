@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -12,33 +8,39 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
-using UMFIR.Entidades.ActivoFijo;
 using UMFIR.Entidades.ActivoFijo.Dto;
+using UMFIR.Entidades.ContabilidadNs;
 using UMFIR.Entidades.GrupoActivo;
 
 namespace UMFIR.Entidades.ActivoFijo
-{
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_ActivosFijos)]
+{ 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_ActivosFijos, PermissionNames.Pages_GrupoFinanzas)]
+    
     public class ActivoFijoAppService : AsyncCrudAppService<ActivosFijos, ActivoFijoDto, int, PagedActivoFijoResultRequestDto, ActivoFijoDto, ActivoFijoDto>, IActivoFijoAppService
     {
         private readonly IRepository<ActivosFijos, int> _activoFijoRepository;
         private readonly IRepository<GruposActivos, int> _grupoActivoRepository;
         private readonly IAbpSession _abpSession;
         private readonly LogInManager _logInManager;
+        private readonly IContabilidadIntegracionService _contabilidadService;
 
         public ActivoFijoAppService(
             IRepository<ActivosFijos, int> activosFijosRepository,
             IRepository<GruposActivos, int> grupoActivoRepository,
             IAbpSession abpSession,
+            IContabilidadIntegracionService contabilidadService,
             LogInManager logInManager) : base(activosFijosRepository)
         {
             _activoFijoRepository = activosFijosRepository;
             _grupoActivoRepository = grupoActivoRepository;
             _abpSession = abpSession;
             _logInManager = logInManager;
+            _contabilidadService = contabilidadService;
         }
 
         public override async Task<ActivoFijoDto> CreateAsync(ActivoFijoDto input)
@@ -63,10 +65,26 @@ namespace UMFIR.Entidades.ActivoFijo
             activoFijo.CreatedAt = DateTime.Now;
             activoFijo.UpdatedAt = DateTime.Now;
 
-            var result = await _activoFijoRepository.InsertAsync(activoFijo);
+            var activoId = await _activoFijoRepository.InsertAndGetIdAsync(activoFijo);
 
             await CurrentUnitOfWork.SaveChangesAsync();
-            return MapToEntityDto(result);
+
+            // Generar asiento contable para el alta del activo fijo
+            try
+            {
+                await _contabilidadService.ContabilizarAltaActivoFijoAsync(
+                    activoId,
+                    activoFijo.Descripcion,
+                    activoFijo.IDGrupo,
+                    activoFijo.Total,
+                    false);
+            }
+            catch
+            {
+                // No se interrumpe el flujo principal
+            }
+
+            return MapToEntityDto(activoFijo);
         }
 
         public override async Task<ActivoFijoDto> UpdateAsync(ActivoFijoDto input)
@@ -90,23 +108,23 @@ namespace UMFIR.Entidades.ActivoFijo
             {
                 int id;
                 var query = (from activoFijo in _activoFijoRepository.GetAll()
-                        join grupoActivo in _grupoActivoRepository.GetAll() on activoFijo.IDGrupo equals grupoActivo.Id
-                        where activoFijo.TenantId == _abpSession.TenantId
-                        select new ActivoFijoDto
-                        {
-                            Id = activoFijo.Id,
-                            Descripcion = activoFijo.Descripcion,
-                            IDGrupo = activoFijo.IDGrupo,
-                            Precio = activoFijo.Precio,
-                            Cantidad = activoFijo.Cantidad,
-                            Total = activoFijo.Total,
-                            MontoDepreciadoAcumulado = activoFijo.MontoDepreciadoAcumulado,
-                            FechaIngreso = activoFijo.FechaIngreso,
-                            IsActive = activoFijo.IsActive,
-                            GruposActivos = grupoActivo
-                        }).WhereIf(!input.Keyword.IsNullOrWhiteSpace(),
+                             join grupoActivo in _grupoActivoRepository.GetAll() on activoFijo.IDGrupo equals grupoActivo.Id
+                             where activoFijo.TenantId == _abpSession.TenantId
+                             select new ActivoFijoDto
+                             {
+                                 Id = activoFijo.Id,
+                                 Descripcion = activoFijo.Descripcion,
+                                 IDGrupo = activoFijo.IDGrupo,
+                                 Precio = activoFijo.Precio,
+                                 Cantidad = activoFijo.Cantidad,
+                                 Total = activoFijo.Total,
+                                 MontoDepreciadoAcumulado = activoFijo.MontoDepreciadoAcumulado,
+                                 FechaIngreso = activoFijo.FechaIngreso,
+                                 IsActive = activoFijo.IsActive,
+                                 GruposActivos = grupoActivo
+                             }).WhereIf(!input.Keyword.IsNullOrWhiteSpace(),
                         x => x.Descripcion.Contains(input.Keyword) || x.GruposActivos.Nombre.Contains(input.Keyword))
-                    .OrderByDescending(x=>x.Id)
+                    .OrderByDescending(x => x.Id)
                     .ToList();
 
                 List<ActivoFijoDto> lista = query

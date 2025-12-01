@@ -6,7 +6,7 @@ using UMFIR.Authorization;
 namespace UMFIR
 {
     [DependsOn(
-        typeof(UMFIRCoreModule), 
+        typeof(UMFIRCoreModule),
         typeof(AbpAutoMapperModule))]
     public class UMFIRApplicationModule : AbpModule
     {
@@ -21,6 +21,8 @@ namespace UMFIR
 
             IocManager.RegisterAssemblyByConvention(thisAssembly);
 
+            // Register FileScannerRepository
+         
             Configuration.Modules.AbpAutoMapper().Configurators.Add(
                 // Scan the assembly for classes which inherit from AutoMapper.Profile
                 cfg => cfg.AddMaps(thisAssembly)

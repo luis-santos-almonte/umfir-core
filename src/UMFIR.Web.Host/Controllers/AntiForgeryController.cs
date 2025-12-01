@@ -1,8 +1,6 @@
-using System.Threading.Tasks;
 using Abp.Web.Security.AntiForgery;
 using Microsoft.AspNetCore.Antiforgery;
 using UMFIR.Controllers;
-using Microsoft.AspNetCore.Mvc;
 
 namespace UMFIR.Web.Host.Controllers
 {

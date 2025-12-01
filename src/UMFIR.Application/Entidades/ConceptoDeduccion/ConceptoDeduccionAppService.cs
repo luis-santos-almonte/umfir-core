@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Sockets;
-using System.Threading.Tasks;
-using Abp.Application.Services;
+﻿using Abp.Application.Services;
 using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Collections.Extensions;
@@ -13,15 +8,17 @@ using Abp.Extensions;
 using Abp.IdentityFramework;
 using Abp.Runtime.Session;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UMFIR.Authorization;
-using UMFIR.Entidades.ConceptoBeneficio;
 using UMFIR.Entidades.ConceptoDeduccion.Dto;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace UMFIR.Entidades.ConceptoDeduccion
-{
-    [AbpAuthorize]
-    //[AbpAuthorize(PermissionNames.Pages_Deducciones)]
+{ 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_GrupoFinanzas, PermissionNames.Pages_Deducciones)]
+
     public class ConceptoDeduccionAppService : AsyncCrudAppService<ConceptoDeducciones, ConceptoDeduccionDto, int, PagedConceptoDeduccionResultRequestDto, ConceptoDeduccionDto, ConceptoDeduccionDto>, IConceptoDeduccionAppService
     {
         private readonly IRepository<ConceptoDeducciones> _conceptoDeduccionRepository;
@@ -65,7 +62,7 @@ namespace UMFIR.Entidades.ConceptoDeduccion
 
 
             var result = await _conceptoDeduccionRepository.InsertAsync(conceptoDeduccion);
-            
+
             await CurrentUnitOfWork.SaveChangesAsync();
             return MapToEntityDto(result);
         }
@@ -76,7 +73,7 @@ namespace UMFIR.Entidades.ConceptoDeduccion
 
             var conceptoDeduccion = await _conceptoDeduccionRepository.GetAsync(input.Id);
             MapToEntity(input, conceptoDeduccion);
-            
+
             await CurrentUnitOfWork.SaveChangesAsync();
             return MapToEntityDto(conceptoDeduccion);
         }
@@ -98,7 +95,7 @@ namespace UMFIR.Entidades.ConceptoDeduccion
                     || (int.TryParse(input.Keyword, out number) && x.Id == number)
                 )
                     .WhereIf(_abpSession.TenantId != null, p => p.TenantId.Equals(_abpSession.TenantId))
-                    .OrderByDescending(x=>x.Id)
+                    .OrderByDescending(x => x.Id)
                     .ToList();
 
                 // query = FilterHelper<Paciente>.FilerByProperties(input.Keyword, query);

@@ -1,6 +1,6 @@
-﻿using System.Linq;
+﻿using Abp.MultiTenancy;
 using Microsoft.EntityFrameworkCore;
-using Abp.MultiTenancy;
+using System.Linq;
 using UMFIR.Editions;
 using UMFIR.MultiTenancy;
 

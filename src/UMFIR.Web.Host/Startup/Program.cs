@@ -1,15 +1,12 @@
 ﻿using Abp.AspNetCore.Dependency;
 using Abp.Dependency;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Hosting; 
-using System;
-
+using Microsoft.Extensions.Hosting;
 using OpenTelemetry;
-using OpenTelemetry.Trace;
-using Grafana.OpenTelemetry;
-using Microsoft.Extensions.Logging;
-using OpenTelemetry.Metrics;
 using OpenTelemetry.Logs;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Trace;
+using System;
 
 namespace UMFIR.Web.Host.Startup
 {
@@ -19,22 +16,10 @@ namespace UMFIR.Web.Host.Startup
         {
             // Linea para evitar problemas con la fecha y hora en la base de datos
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-              var tracerProvider = Sdk.CreateTracerProviderBuilder()
-            .UseGrafana()
+            var tracerProvider = Sdk.CreateTracerProviderBuilder()
             .AddConsoleExporter()
-            .Build();
-                      var meterProvider = Sdk.CreateMeterProviderBuilder()
-                        .UseGrafana()
-                        .AddConsoleExporter()
-                        .Build();
-                      var loggerFactory = LoggerFactory.Create(builder =>
-                    {
-                        builder.AddOpenTelemetry(logging =>
-                        {
-                            logging.UseGrafana()
-                                .AddConsoleExporter();
-                        });
-                    });
+          .Build();
+
             CreateHostBuilder(args).Build().Run();
         }
 

@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using UMFIR.Entidades.ResumenesNomina;
 
 namespace UMFIR.Entidades.ResumenesNomina.Dto
 {

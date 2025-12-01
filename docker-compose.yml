@@ -1,0 +1,8 @@
+version: '3.4'
+
+services:
+  umfir.web.host:
+    image: ${DOCKER_REGISTRY-}umfirwebhost
+    build:
+      context: .
+      dockerfile: src\UMFIR.Web.Host\Dockerfile

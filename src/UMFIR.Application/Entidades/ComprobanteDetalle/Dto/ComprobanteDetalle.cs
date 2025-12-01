@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using Abp.Application.Services.Dto;
+﻿using Abp.Application.Services.Dto;
 using Abp.AutoMapper;
+using System;
 using UMFIR.Entidades.Comprobante;
-using UMFIR.Entidades.ComprobanteDetalle;
 
 namespace UMFIR.Entidades.ComprobanteDetalle.Dto
 {

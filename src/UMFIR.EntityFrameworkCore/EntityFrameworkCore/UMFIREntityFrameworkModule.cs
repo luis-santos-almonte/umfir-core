@@ -7,7 +7,7 @@ using UMFIR.EntityFrameworkCore.Seed;
 namespace UMFIR.EntityFrameworkCore
 {
     [DependsOn(
-        typeof(UMFIRCoreModule), 
+        typeof(UMFIRCoreModule),
         typeof(AbpZeroCoreEntityFrameworkCoreModule))]
     public class UMFIREntityFrameworkModule : AbpModule
     {
@@ -21,7 +21,7 @@ namespace UMFIR.EntityFrameworkCore
             if (!SkipDbContextRegistration)
             {
                 Configuration.Modules.AbpEfCore().AddDbContext<UMFIRDbContext>(options =>
-                {
+               {
                     if (options.ExistingConnection != null)
                     {
                         UMFIRDbContextConfigurer.Configure(options.DbContextOptions, options.ExistingConnection);

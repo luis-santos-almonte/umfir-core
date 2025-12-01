@@ -18,8 +18,9 @@ using UMFIR.Entidades.MotivoConsultaNs;
 using UMFIR.Entidades.MotivoConsultaNs.Dto;
 
 namespace UMFIR.Entidades.HistorialClinicoActualNs
-{
-    [AbpAuthorize(PermissionNames.Pages_MotivoConsulta)]
+{ 
+    [AbpAuthorize(PermissionNames.Pages_Users, PermissionNames.Pages_GrupoPacientes, PermissionNames.Pages_MotivoConsulta)]
+
     public class MotivoConsultaAppService : AsyncCrudAppService<MotivoConsulta, MotivoConsultaDto, int, PagedMCResultRequestDto, MotivoConsultaDto, MotivoConsultaDto>, IMotivoConsultaAppService
 
     {

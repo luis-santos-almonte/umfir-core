@@ -1,15 +1,11 @@
 ﻿using Abp.Domain.Entities;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace UMFIR.Entidades.ConceptoISR
 {
     [Table("ConceptoISR")]
-    public class ConceptoISR: Entity<int>
+    public class ConceptoISR : Entity<int>
     {
         public decimal MontoMinimo { get; set; }
         public decimal MontoMaximo { get; set; }
